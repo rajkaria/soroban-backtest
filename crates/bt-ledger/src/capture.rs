@@ -5,16 +5,16 @@ use std::sync::Arc;
 
 use async_trait::async_trait;
 use bt_types::{
-    closest_cause, Capture, EntryState, EntryWrite, Hash32, LedgerCtx, Limits, OnChain, Origin,
+    closest_cause, Capture, EntryState, EntryWrite, Hash32, LedgerCtx, Limits, OnChain,
     SourceError, StateRebuild, TxCtx, TxRef, UnknownReason, Xdr, CAPTURE_SCHEMA,
 };
 use sha2::{Digest, Sha256};
 use stellar_xdr::{
     AccountId, ConfigSettingEntry, ConfigSettingId, ContractEventBody, ContractExecutable,
-    DiagnosticEvent, FeeBumpTransactionInnerTx, InnerTransactionResultResult,
+    DiagnosticEvent, FeeBumpTransactionInnerTx, Hash, HostFunction, InnerTransactionResultResult,
     InvokeHostFunctionOp, InvokeHostFunctionResult, LedgerEntry, LedgerEntryChange,
-    LedgerEntryData, LedgerKey, LedgerKeyConfigSetting, MuxedAccount, OperationBody,
-    OperationResult, OperationResultTr, PublicKey, ScError, ScErrorCode, ScVal,
+    LedgerEntryData, LedgerKey, LedgerKeyConfigSetting, LedgerKeyContractCode, MuxedAccount,
+    OperationBody, OperationResult, OperationResultTr, PublicKey, ScError, ScErrorCode, ScVal,
     SorobanTransactionData, Transaction, TransactionEnvelope, TransactionExt,
     TransactionResultResult,
 };
@@ -22,7 +22,7 @@ use stellar_xdr::{
 use crate::cache::DiskCache;
 use crate::keys::{from_xdr, instance_key, to_xdr, ttl_key};
 use crate::memory::RecentLedgers;
-use crate::rpc::RpcLedgerSource;
+use crate::rpc::{CurrentState, RpcLedgerSource};
 use crate::state::{Rebuilder, Resolved};
 use crate::view::{LedgerSource, LedgerView, TxView};
 use crate::{http, ArchiveSource, Network, Rpc};
@@ -33,6 +33,15 @@ pub struct Ledgers {
     pub(crate) rpc: Rpc,
     pub(crate) recent: Arc<RecentLedgers>,
     rebuilder: Rebuilder,
+}
+
+/// What a contract ID stands for today.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ContractCode {
+    Wasm(Hash32),
+    /// A Stellar Asset Contract: built into the network, with no code to replace.
+    BuiltIn,
+    Absent,
 }
 
 /// The contract call inside a transaction.
@@ -66,7 +75,10 @@ impl<'a> Call<'a> {
         let OperationBody::InvokeHostFunction(invoke) = &operation.body else {
             return None;
         };
-        let source = operation.source_account.as_ref().unwrap_or(&tx.source_account);
+        let source = operation
+            .source_account
+            .as_ref()
+            .unwrap_or(&tx.source_account);
         Some(Self {
             source: account(source),
             operation: invoke,
@@ -76,7 +88,10 @@ impl<'a> Call<'a> {
 
     pub fn footprint(&self) -> impl Iterator<Item = &'a LedgerKey> {
         let footprint = &self.soroban.resources.footprint;
-        footprint.read_only.iter().chain(footprint.read_write.iter())
+        footprint
+            .read_only
+            .iter()
+            .chain(footprint.read_write.iter())
     }
 }
 
@@ -106,7 +121,10 @@ fn invoke_result(tx: &TxView) -> Result<&InvokeHostFunctionResult, String> {
 impl TxView {
     /// The contract call succeeded on the network.
     pub fn succeeded(&self) -> bool {
-        matches!(invoke_result(self), Ok(InvokeHostFunctionResult::Success(_)))
+        matches!(
+            invoke_result(self),
+            Ok(InvokeHostFunctionResult::Success(_))
+        )
     }
 
     /// The account the call runs as (`G...`).
@@ -300,8 +318,40 @@ impl Ledgers {
         self.recent.ledger(seq).await
     }
 
+    /// See [`Rebuilder::search_further`]. For captures worth a long search.
+    pub fn search_further(&mut self, ledgers: u32, changes: u32) {
+        self.rebuilder.search_further(ledgers, changes);
+    }
+
+    pub fn network(&self) -> Network {
+        self.network
+    }
+
     pub fn rpc(&self) -> &Rpc {
         &self.rpc
+    }
+
+    /// The code a contract runs now.
+    pub async fn current_code(&self, contract: &str) -> Result<ContractCode, SourceError> {
+        let key = instance_key(contract)?;
+        let mut found = self.rpc.current(std::slice::from_ref(&key)).await?;
+        let Some(now) = found.remove(&key) else {
+            return Ok(ContractCode::Absent);
+        };
+        Ok(match code_hash(&now.entry) {
+            Some(hash) => ContractCode::Wasm(hash),
+            None => ContractCode::BuiltIn,
+        })
+    }
+
+    /// WASM already uploaded to the network, if it is there.
+    pub async fn uploaded_wasm(&self, hash: Hash32) -> Result<Option<Vec<u8>>, SourceError> {
+        let key = LedgerKey::ContractCode(LedgerKeyContractCode { hash: Hash(hash) });
+        let mut found = self.rpc.current(std::slice::from_ref(&key)).await?;
+        Ok(found.remove(&key).and_then(|now| match now.entry.data {
+            LedgerEntryData::ContractCode(code) => Some(code.code.into_vec()),
+            _ => None,
+        }))
     }
 
     async fn capture_inner(&self, target: &str, tx: &TxRef) -> Result<Capture, UnknownReason> {
@@ -315,6 +365,13 @@ impl Ledgers {
                 UnknownReason::Source(format!("ledger {} does not hold {hash}", tx.ledger))
             })?;
         let call = Call::of(&recorded.envelope).ok_or(UnknownReason::NotACall)?;
+        if !matches!(
+            call.operation.host_function,
+            HostFunction::InvokeContract(_)
+        ) {
+            // Such as the deployment of the target itself.
+            return Err(UnknownReason::NotACall);
+        }
         let instance = instance_key(target)?;
 
         let settings = SETTINGS.map(setting_key);
@@ -369,7 +426,7 @@ impl Ledgers {
         let assumed: Vec<LedgerKey> = capture
             .entries
             .iter()
-            .filter(|e| e.origin == Origin::AssumedAbsent)
+            .filter(|e| e.origin.is_assumption())
             .filter_map(|e| from_xdr(&e.key).ok())
             .collect();
         if assumed.is_empty() {
@@ -381,8 +438,9 @@ impl Ledgers {
         for (key, (entry, origin)) in found {
             let key = to_xdr(&key);
             if let Some(state) = capture.entries.iter_mut().find(|e| e.key == key) {
-                changed |= entry.is_some();
-                state.entry = entry.as_ref().map(to_xdr);
+                let entry = entry.as_ref().map(to_xdr);
+                changed |= state.entry != entry;
+                state.entry = entry;
                 state.origin = origin;
             }
         }

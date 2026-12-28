@@ -101,3 +101,25 @@ impl DiskCache {
         Ok(())
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use std::time::Duration;
+
+    use super::DiskCache;
+
+    #[test]
+    fn oldest_ledgers_go_first_when_the_cache_is_full() {
+        let dir = std::env::temp_dir().join(format!("backtest-cache-{}", std::process::id()));
+        let cache = DiskCache::with_limit(dir.clone(), 250);
+        for name in ["1.xdr.zst", "2.xdr.zst", "3.xdr.zst"] {
+            cache.write(name, &[0; 100]).unwrap();
+            // File times must differ for "oldest" to mean something.
+            std::thread::sleep(Duration::from_millis(20));
+        }
+        assert!(cache.read("1.xdr.zst").is_none());
+        assert!(cache.read("2.xdr.zst").is_some());
+        assert!(cache.read("3.xdr.zst").is_some());
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+}

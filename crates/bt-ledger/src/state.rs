@@ -3,7 +3,8 @@
 //! The rules, in order: the transaction's own metadata; changes elsewhere in the
 //! same ledger; today's value if it is older than the ledger; following
 //! `lastModifiedLedgerSeq` back one change at a time; and reading the ledgers
-//! around the transaction. A key that is absent today is assumed absent then.
+//! around the transaction. A key that is absent today is assumed absent then, and
+//! an entry restored from the archive later is assumed unchanged since.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::{Arc, Mutex};
@@ -23,7 +24,7 @@ const LONG_WALK: u32 = 200;
 const NEAR: u32 = 64;
 const FAR: u32 = 500;
 /// Ledgers read at once by a scan, and keys walked at once.
-const PARALLEL: usize = 16;
+const PARALLEL: usize = 8;
 
 /// A key's value at the transaction's position.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -53,6 +54,8 @@ pub struct Rebuilder {
     ledgers: Arc<RecentLedgers>,
     current: Arc<dyn CurrentState>,
     known: Mutex<Known>,
+    /// Ledgers to read forward, then changes to follow back, when the rules find nothing.
+    beyond: Option<(u32, u32)>,
 }
 
 type Value = (Option<LedgerEntry>, Origin);
@@ -85,7 +88,11 @@ fn local_value(changes: &[(Position, &LedgerEntryChange)], index: u32) -> Option
     }
     if let Some((position, change)) = changes.iter().rev().find(|(p, _)| *p < operation) {
         let own = *position == Position::Apply(index, Step::Before);
-        let origin = if own { Origin::OwnMeta } else { Origin::SameLedger };
+        let origin = if own {
+            Origin::OwnMeta
+        } else {
+            Origin::SameLedger
+        };
         return Some((value_after(change), origin));
     }
     let next = changes.iter().find(|(p, _)| *p > operation);
@@ -106,7 +113,14 @@ impl Rebuilder {
             ledgers,
             current,
             known: Mutex::default(),
+            beyond: None,
         }
+    }
+
+    /// When every rule fails, also reads `ledgers` forward and follows `changes`
+    /// back. For old transactions of accounts that are busy today.
+    pub fn search_further(&mut self, ledgers: u32, changes: u32) {
+        self.beyond = Some((ledgers, changes));
     }
 
     fn known(&self) -> std::sync::MutexGuard<'_, Known> {
@@ -191,12 +205,20 @@ impl Rebuilder {
             let near = self.scan_forward(&stuck, ledger, NEAR).await?;
             stuck.retain(|k| !near.contains_key(k));
             values.extend(near);
-            stuck = self.walk_all(&stuck, ledger, LONG_WALK, &mut values).await?;
+            stuck = self
+                .walk_all(&stuck, ledger, LONG_WALK, &mut values)
+                .await?;
         }
         if !stuck.is_empty() {
             let far = self.scan_around(&stuck, ledger).await?;
             stuck.retain(|k| !far.contains_key(k));
             values.extend(far);
+        }
+        if let (Some((ahead, changes)), false) = (self.beyond, stuck.is_empty()) {
+            let found = self.scan_forward(&stuck, ledger, ahead).await?;
+            stuck.retain(|k| !found.contains_key(k));
+            values.extend(found);
+            stuck = self.walk_all(&stuck, ledger, changes, &mut values).await?;
         }
         match stuck.first() {
             None => Ok(values),
@@ -260,8 +282,26 @@ impl Rebuilder {
                 seen_in: None,
             }));
         }
-        let first = later.filter(|after| *after >= ledger).chain([changed]).min();
+        let first = later
+            .filter(|after| *after >= ledger)
+            .chain([changed])
+            .min();
         first.map(Err)
+    }
+
+    /// Keeps the value a key had until `changed_in`, for later transactions.
+    fn remember(&self, key: &LedgerKey, changed_in: u32, entry: &LedgerEntry) {
+        let span = Span {
+            after: entry.last_modified_ledger_seq,
+            before: changed_in,
+            entry: entry.clone(),
+            seen_in: Some(changed_in),
+        };
+        self.known()
+            .spans
+            .entry(key.clone())
+            .or_default()
+            .push(span);
     }
 
     async fn walk(
@@ -291,7 +331,12 @@ impl Rebuilder {
             let history = view.history(&only);
             let first = history.get(key).and_then(|h| h.first());
             let previous = match first.map(|(_, change)| *change) {
-                Some(LedgerEntryChange::State(e) | LedgerEntryChange::Restored(e)) => e,
+                Some(LedgerEntryChange::State(e)) => e,
+                // An archived entry cannot change, but restoring it resets its date.
+                Some(LedgerEntryChange::Restored(e)) => {
+                    let origin = Origin::AssumedUnchanged { ledger: changed_in };
+                    return Ok(Some((Some(e.clone()), origin)));
+                }
                 // Absent just before this ledger, so most likely absent earlier too.
                 Some(LedgerEntryChange::Created(_)) => {
                     return Ok(Some((None, Origin::AssumedAbsent)));
@@ -302,17 +347,7 @@ impl Rebuilder {
             if after >= changed_in {
                 return Ok(None);
             }
-            let span = Span {
-                after,
-                before: changed_in,
-                entry: previous.clone(),
-                seen_in: Some(changed_in),
-            };
-            self.known()
-                .spans
-                .entry(key.clone())
-                .or_default()
-                .push(span);
+            self.remember(key, changed_in, previous);
             if after < ledger {
                 let origin = Origin::Walked { ledger: changed_in };
                 return Ok(Some((Some(previous.clone()), origin)));
@@ -343,9 +378,11 @@ impl Rebuilder {
         ledger: u32,
         distance: u32,
     ) -> Result<BTreeMap<LedgerKey, Value>, SourceError> {
-        self.scan(keys, (ledger.saturating_sub(distance)..ledger).rev(), |changes| {
-            Some(value_after(changes.last()?.1))
-        })
+        self.scan(
+            keys,
+            (ledger.saturating_sub(distance)..ledger).rev(),
+            |changes| Some(value_after(changes.last()?.1)),
+        )
         .await
     }
 
@@ -381,6 +418,9 @@ impl Rebuilder {
         while let Some(view) = views.next().await {
             let view = view?;
             for (key, changes) in view.history(&left) {
+                if let Some((_, LedgerEntryChange::State(entry))) = changes.first() {
+                    self.remember(&key, view.sequence(), entry);
+                }
                 if let Some(entry) = pick(&changes) {
                     let ledger = view.sequence();
                     left.remove(&key);
@@ -404,5 +444,244 @@ pub fn describe(key: &LedgerKey) -> String {
         LedgerKey::Trustline(k) => format!("a trustline of {}", k.account_id),
         LedgerKey::ConfigSetting(k) => format!("network setting {:?}", k.config_setting_id),
         other => format!("a {:?} entry", other.discriminant()),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use async_trait::async_trait;
+    use stellar_xdr::{AccountEntry, AccountId, LedgerKeyAccount, PublicKey, Uint256};
+
+    use super::*;
+    use crate::view::fake::{self, FakeTx};
+    use crate::view::{LedgerSource, LedgerView};
+
+    const L: u32 = 1000;
+
+    /// An account whose balance says which version of the entry it is.
+    fn entry(balance: i64, modified: u32) -> LedgerEntry {
+        LedgerEntry {
+            last_modified_ledger_seq: modified,
+            data: LedgerEntryData::Account(AccountEntry {
+                account_id: AccountId(PublicKey::PublicKeyTypeEd25519(Uint256([7; 32]))),
+                balance,
+                ..AccountEntry::default()
+            }),
+            ..LedgerEntry::default()
+        }
+    }
+
+    fn key() -> LedgerKey {
+        entry(0, 0).to_key()
+    }
+
+    fn state(balance: i64, modified: u32) -> LedgerEntryChange {
+        LedgerEntryChange::State(entry(balance, modified))
+    }
+
+    fn updated(balance: i64, modified: u32) -> LedgerEntryChange {
+        LedgerEntryChange::Updated(entry(balance, modified))
+    }
+
+    #[derive(Default)]
+    struct Chain {
+        ledgers: BTreeMap<u32, Vec<FakeTx>>,
+        now: Option<LedgerEntry>,
+    }
+
+    impl Chain {
+        fn operation(mut self, seq: u32, changes: Vec<LedgerEntryChange>) -> Self {
+            self.ledgers.entry(seq).or_default().push(FakeTx {
+                operation: changes,
+                ..FakeTx::default()
+            });
+            self
+        }
+
+        fn now(mut self, balance: i64, modified: u32) -> Self {
+            self.now = Some(entry(balance, modified));
+            self
+        }
+
+        async fn at(self, index: u32) -> Result<(Option<i64>, Origin), SourceError> {
+            let current = Now(self.now.clone());
+            let ledgers = Arc::new(RecentLedgers::new(Arc::new(self)));
+            let rebuilder = Rebuilder::new(ledgers, Arc::new(current));
+            let keys = BTreeSet::from([key()]);
+            let mut values = rebuilder.resolve(&keys, L, index).await?;
+            let value = values.remove(&key()).expect("every key gets a value");
+            let balance = value.entry.map(|e| match e.data {
+                LedgerEntryData::Account(a) => a.balance,
+                _ => unreachable!("the tests only store accounts"),
+            });
+            Ok((balance, value.origin))
+        }
+    }
+
+    #[async_trait]
+    impl LedgerSource for Chain {
+        async fn ledger(&self, seq: u32) -> Result<LedgerView, SourceError> {
+            let txs = self.ledgers.get(&seq).cloned().unwrap_or_default();
+            Ok(fake::ledger(seq, txs))
+        }
+
+        async fn tip(&self) -> Result<u32, SourceError> {
+            Ok(L + 2000)
+        }
+    }
+
+    struct Now(Option<LedgerEntry>);
+
+    #[async_trait]
+    impl CurrentState for Now {
+        async fn current(
+            &self,
+            keys: &[LedgerKey],
+        ) -> Result<BTreeMap<LedgerKey, CurrentEntry>, SourceError> {
+            assert_eq!(
+                keys,
+                [LedgerKey::Account(LedgerKeyAccount {
+                    account_id: AccountId(PublicKey::PublicKeyTypeEd25519(Uint256([7; 32]))),
+                })]
+            );
+            let now = self.0.clone().map(|entry| CurrentEntry {
+                entry,
+                live_until: None,
+            });
+            Ok(now.map(|n| (key(), n)).into_iter().collect())
+        }
+    }
+
+    #[tokio::test]
+    async fn own_operation_state_wins() {
+        let chain = Chain::default()
+            .operation(L, vec![state(1, 900), updated(2, L)])
+            .operation(L, vec![state(2, L), updated(3, L)])
+            .now(9, 1500);
+        assert_eq!(chain.at(1).await.unwrap(), (Some(2), Origin::OwnMeta));
+    }
+
+    #[tokio::test]
+    async fn own_creation_means_absent_before() {
+        let created = LedgerEntryChange::Created(entry(5, L));
+        let chain = Chain::default().operation(L, vec![created]);
+        assert_eq!(chain.at(0).await.unwrap(), (None, Origin::OwnMeta));
+    }
+
+    #[tokio::test]
+    async fn last_change_before_the_operation_is_used() {
+        let mut chain = Chain::default();
+        chain.ledgers.insert(
+            L,
+            vec![FakeTx {
+                fee: vec![state(100, 900), updated(90, L)],
+                before: vec![state(90, L), updated(89, L)],
+                refund: vec![state(89, L), updated(95, L)],
+                ..FakeTx::default()
+            }],
+        );
+        assert_eq!(chain.at(0).await.unwrap(), (Some(89), Origin::OwnMeta));
+    }
+
+    #[tokio::test]
+    async fn earlier_transaction_in_the_same_ledger_is_seen() {
+        let chain = Chain::default()
+            .operation(L, vec![state(1, 900), updated(2, L)])
+            .operation(L, vec![])
+            .now(2, L);
+        assert_eq!(chain.at(1).await.unwrap(), (Some(2), Origin::SameLedger));
+    }
+
+    #[tokio::test]
+    async fn later_transaction_in_the_same_ledger_is_not_seen() {
+        let chain = Chain::default()
+            .operation(L, vec![])
+            .operation(L, vec![state(1, 900), updated(2, L)])
+            .now(2, L);
+        assert_eq!(chain.at(0).await.unwrap(), (Some(1), Origin::SameLedger));
+    }
+
+    #[tokio::test]
+    async fn todays_value_is_used_when_it_is_older_than_the_ledger() {
+        let chain = Chain::default().now(4, 999);
+        assert_eq!(chain.at(0).await.unwrap(), (Some(4), Origin::Current));
+    }
+
+    #[tokio::test]
+    async fn walks_back_one_change_at_a_time() {
+        let chain = Chain::default()
+            .operation(1200, vec![state(2, 1100), updated(3, 1200)])
+            .operation(1100, vec![state(1, 800), updated(2, 1100)])
+            .now(3, 1200);
+        let walked = Origin::Walked { ledger: 1100 };
+        assert_eq!(chain.at(0).await.unwrap(), (Some(1), walked));
+    }
+
+    #[tokio::test]
+    async fn creation_after_the_ledger_means_absent() {
+        let created = LedgerEntryChange::Created(entry(1, 1100));
+        let chain = Chain::default().operation(1100, vec![created]).now(1, 1100);
+        assert_eq!(chain.at(0).await.unwrap(), (None, Origin::AssumedAbsent));
+    }
+
+    #[tokio::test]
+    async fn a_restored_entry_is_assumed_unchanged() {
+        let restored = LedgerEntryChange::Restored(entry(6, 1700));
+        let chain = Chain::default()
+            .operation(1700, vec![restored])
+            .now(6, 1700);
+        let assumed = Origin::AssumedUnchanged { ledger: 1700 };
+        assert_eq!(chain.at(0).await.unwrap(), (Some(6), assumed));
+    }
+
+    #[tokio::test]
+    async fn busy_entries_are_found_by_reading_forward() {
+        // Changes in every ledger from L+3 on: far more steps than a short walk.
+        let mut chain = Chain::default().now(1100, L + 1100);
+        for seq in L + 3..=L + 1100 {
+            let previous = if seq == L + 3 { 800 } else { seq - 1 };
+            let value = i64::from(seq - L);
+            chain = chain.operation(seq, vec![state(value - 1, previous), updated(value, seq)]);
+        }
+        let near = Origin::Nearby { ledger: L + 3 };
+        assert_eq!(chain.at(0).await.unwrap(), (Some(2), near));
+    }
+
+    #[tokio::test]
+    async fn a_value_found_for_one_ledger_settles_the_next() {
+        // Changed in ledgers 900 and 1500, then so often that 200 steps never reach back.
+        let mut chain = Chain::default().operation(1500, vec![state(1, 900), updated(2, 1500)]);
+        for seq in 1501..=2500 {
+            chain = chain.operation(seq, vec![state(2, seq - 1), updated(2, seq)]);
+        }
+        let chain = chain.now(2, 2500);
+        let current = Now(chain.now.clone());
+        let mut rebuilder = Rebuilder::new(
+            Arc::new(RecentLedgers::new(Arc::new(chain))),
+            Arc::new(current),
+        );
+        let keys = BTreeSet::from([key()]);
+        assert!(rebuilder.resolve(&keys, 950, 0).await.is_err());
+        rebuilder.search_further(600, 1);
+        let found = rebuilder.resolve(&keys, 950, 0).await.unwrap();
+        assert_eq!(found[&key()].entry, Some(entry(1, 900)));
+        assert_eq!(found[&key()].origin, Origin::Nearby { ledger: 1500 });
+        // The value covers every ledger between the two changes, so nothing is read again.
+        let kept = rebuilder.resolve(&keys, 940, 0).await.unwrap();
+        assert_eq!(kept[&key()].entry, Some(entry(1, 900)));
+        assert_eq!(kept[&key()].origin, Origin::Walked { ledger: 1500 });
+    }
+
+    #[tokio::test]
+    async fn a_broken_trail_is_an_error_not_a_guess() {
+        // Today's entry says it changed in 1700, but that ledger holds no change.
+        let error = Chain::default().now(1, 1700).at(0).await.unwrap_err();
+        assert!(matches!(error, SourceError::NotFound(_)), "{error}");
+    }
+
+    #[tokio::test]
+    async fn absent_today_is_marked_as_an_assumption() {
+        let chain = Chain::default();
+        assert_eq!(chain.at(0).await.unwrap(), (None, Origin::AssumedAbsent));
     }
 }

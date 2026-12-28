@@ -7,6 +7,8 @@ use bt_types::SourceError;
 const ATTEMPTS: u32 = 5;
 const FIRST_DELAY: Duration = Duration::from_millis(300);
 
+// ring instead of aws-lc: it builds without a C toolchain for every release target.
+#[allow(deprecated)]
 pub fn client() -> Result<reqwest::Client, SourceError> {
     // Fails only when a provider is already installed, which is what we want.
     let _ = rustls::crypto::ring::default_provider().install_default();

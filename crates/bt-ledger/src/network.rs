@@ -37,9 +37,7 @@ impl FromStr for Network {
         match name {
             "mainnet" | "pubnet" => Ok(Network::Mainnet),
             "testnet" => Ok(Network::Testnet),
-            other => Err(format!(
-                "unknown network `{other}`; use mainnet or testnet"
-            )),
+            other => Err(format!("unknown network `{other}`; use mainnet or testnet")),
         }
     }
 }

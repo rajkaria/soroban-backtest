@@ -17,7 +17,7 @@ use crate::keys::instance_key;
 
 /// Ledgers one `getEvents` page covers.
 const WINDOW: u32 = 10_000;
-const PARALLEL: usize = 16;
+const PARALLEL: usize = 8;
 
 impl Ledgers {
     /// Calls to `target` in each of the given ledgers.
@@ -57,6 +57,7 @@ impl Ledgers {
                 from_ledger: range.start,
                 to_ledger: range.end.saturating_sub(1),
                 complete: true,
+                chosen: false,
                 found_by_events: 0,
                 found_in_same_ledgers: 0,
                 left_out,
@@ -108,13 +109,18 @@ impl Discovery for Ledgers {
         ledgers.reverse();
         let mut txs = self.calls_in(&instance, ledgers).await?;
         let left_out = keep_newest(&mut txs, limit) + (count - covered) as u32;
-        let known = |t: &&TxRef| by_ledger.get(&t.ledger).is_some_and(|h| h.contains(&t.hash));
+        let known = |t: &&TxRef| {
+            by_ledger
+                .get(&t.ledger)
+                .is_some_and(|h| h.contains(&t.hash))
+        };
         let found_by_events = txs.iter().filter(known).count() as u32;
         Ok(Found {
             coverage: Coverage {
                 from_ledger: start,
                 to_ledger: range.end.saturating_sub(1),
                 complete: false,
+                chosen: false,
                 found_by_events,
                 found_in_same_ledgers: txs.len() as u32 - found_by_events,
                 left_out,

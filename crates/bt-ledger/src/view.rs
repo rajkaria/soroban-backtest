@@ -75,12 +75,7 @@ impl LedgerView {
                         (t.result, t.fee_processing, t.tx_apply_processing, refund)
                     })
                     .collect();
-                (
-                    m.ledger_header,
-                    m.tx_set,
-                    processing,
-                    m.upgrades_processing,
-                )
+                (m.ledger_header, m.tx_set, processing, m.upgrades_processing)
             }
             LedgerCloseMeta::V2(m) => {
                 let processing = m
@@ -92,12 +87,7 @@ impl LedgerView {
                         (t.result, t.fee_processing, t.tx_apply_processing, refund)
                     })
                     .collect();
-                (
-                    m.ledger_header,
-                    m.tx_set,
-                    processing,
-                    m.upgrades_processing,
-                )
+                (m.ledger_header, m.tx_set, processing, m.upgrades_processing)
             }
         };
         let mut envelopes = HashMap::new();
@@ -131,7 +121,10 @@ impl LedgerView {
     }
 
     fn changes(&self) -> impl Iterator<Item = (Position, &LedgerEntryChange)> {
-        fn at(p: Position, c: &LedgerEntryChanges) -> impl Iterator<Item = (Position, &LedgerEntryChange)> {
+        fn at(
+            p: Position,
+            c: &LedgerEntryChanges,
+        ) -> impl Iterator<Item = (Position, &LedgerEntryChange)> {
             c.0.iter().map(move |change| (p, change))
         }
         let numbered = || (0u32..).zip(&self.txs);
@@ -201,7 +194,12 @@ impl TxView {
             TransactionMeta::V3(m) => {
                 tx.before = m.tx_changes_before;
                 tx.after = m.tx_changes_after;
-                tx.operations = m.operations.into_vec().into_iter().map(|o| o.changes).collect();
+                tx.operations = m
+                    .operations
+                    .into_vec()
+                    .into_iter()
+                    .map(|o| o.changes)
+                    .collect();
                 if let Some(soroban) = m.soroban_meta {
                     tx.return_value = Some(soroban.return_value);
                     tx.events = soroban.events.into_vec();
@@ -245,4 +243,47 @@ fn tx_set_envelopes(tx_set: GeneralizedTransactionSet) -> Vec<TransactionEnvelop
         }
     }
     envelopes
+}
+
+/// Small hand-made ledgers for tests.
+#[cfg(test)]
+pub(crate) mod fake {
+    use super::*;
+
+    /// Entry changes of one transaction.
+    #[derive(Clone, Default)]
+    pub struct FakeTx {
+        pub fee: Vec<LedgerEntryChange>,
+        pub before: Vec<LedgerEntryChange>,
+        pub operation: Vec<LedgerEntryChange>,
+        pub refund: Vec<LedgerEntryChange>,
+    }
+
+    fn changes(list: Vec<LedgerEntryChange>) -> LedgerEntryChanges {
+        LedgerEntryChanges(list.try_into().expect("a short list"))
+    }
+
+    pub fn ledger(seq: u32, txs: Vec<FakeTx>) -> LedgerView {
+        let txs = txs.into_iter().map(|tx| TxView {
+            hash: [0; 32],
+            envelope: TransactionEnvelope::default(),
+            result: TransactionResult::default(),
+            fee: changes(tx.fee),
+            before: changes(tx.before),
+            operations: vec![changes(tx.operation)],
+            after: LedgerEntryChanges::default(),
+            refund: changes(tx.refund),
+            return_value: None,
+            events: Vec::new(),
+            diagnostics: Vec::new(),
+        });
+        LedgerView {
+            header: LedgerHeader {
+                ledger_seq: seq,
+                ..LedgerHeader::default()
+            },
+            txs: txs.collect(),
+            upgrades: Vec::new(),
+        }
+    }
 }

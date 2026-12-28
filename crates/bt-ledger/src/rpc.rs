@@ -185,6 +185,9 @@ impl Rpc {
         to: u32,
     ) -> Result<Vec<(u32, Hash32)>, SourceError> {
         let mut found = Vec::new();
+        if from >= to {
+            return Ok(found);
+        }
         let filters = json!([{ "type": "contract", "contractIds": [contract] }]);
         let mut params = json!({
             "startLedger": from,
@@ -193,7 +196,7 @@ impl Rpc {
             "pagination": { "limit": EVENTS_PER_PAGE },
         });
         let mut last_cursor = String::new();
-        while from < to {
+        loop {
             let page: EventPage = self.call("getEvents", params).await?;
             let count = page.events.len();
             for event in page.events.iter().filter(|e| e.ledger < to) {
@@ -294,5 +297,75 @@ impl LedgerSource for RpcLedgerSource {
 
     async fn tip(&self) -> Result<u32, SourceError> {
         self.rpc.tip().await
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::fake_server::{serve, Server};
+    use crate::http;
+
+    fn rpc(server: &Server) -> Rpc {
+        Rpc::new(http::client().unwrap(), vec![server.url.clone()])
+    }
+
+    fn ok(result: Value) -> (u16, String) {
+        (
+            200,
+            json!({ "jsonrpc": "2.0", "id": 1, "result": result }).to_string(),
+        )
+    }
+
+    fn cursor(ledger: u64) -> String {
+        format!("{:019}-4294967295", (ledger << 32) - 1 + (1 << 32))
+    }
+
+    #[tokio::test]
+    async fn rate_limits_and_html_replies_are_retried() {
+        let server = serve(vec![
+            (429, "slow down".into()),
+            (200, "<html>busy</html>".into()),
+            ok(json!({ "latestLedger": 7, "oldestLedger": 1 })),
+        ])
+        .await;
+        assert_eq!(rpc(&server).tip().await.unwrap(), 7);
+        assert_eq!(server.requests.lock().unwrap().len(), 3);
+    }
+
+    #[tokio::test]
+    async fn an_empty_page_does_not_end_paging() {
+        let hash = "ab".repeat(32);
+        let server = serve(vec![
+            ok(json!({ "events": [], "cursor": cursor(150) })),
+            ok(json!({
+                "events": [{ "ledger": 190, "txHash": hash }, { "ledger": 190, "txHash": hash }],
+                "cursor": cursor(199),
+            })),
+        ])
+        .await;
+        let found = rpc(&server).event_txs("C", 100, 200).await.unwrap();
+        assert_eq!(found, vec![(190, [0xab; 32])]);
+        let requests = server.requests.lock().unwrap();
+        assert_eq!(requests[0]["params"]["startLedger"], 100);
+        assert_eq!(requests[1]["params"]["pagination"]["cursor"], cursor(150));
+    }
+
+    #[tokio::test]
+    async fn the_next_server_is_tried_after_a_failure() {
+        let good = serve(vec![ok(json!({ "latestLedger": 9, "oldestLedger": 1 }))]).await;
+        let urls = vec!["http://127.0.0.1:1".into(), good.url.clone()];
+        let rpc = Rpc::new(http::client().unwrap(), urls);
+        assert_eq!(rpc.tip().await.unwrap(), 9);
+        assert_eq!(rpc.preferred.load(Ordering::Relaxed), 1);
+    }
+
+    #[test]
+    fn cursors_name_their_ledger() {
+        assert_eq!(
+            cursor_ledger("0284450658902343679-4294967295"),
+            Some(66_228_829)
+        );
+        assert_eq!(cursor_ledger("nonsense"), None);
     }
 }

@@ -7,6 +7,8 @@ mod archive;
 mod cache;
 mod capture;
 mod discovery;
+#[cfg(test)]
+mod fake_server;
 mod http;
 mod keys;
 mod memory;
@@ -17,7 +19,7 @@ mod view;
 
 pub use archive::{archive_key, ArchiveSource};
 pub use cache::{default_cache_dir, DiskCache};
-pub use capture::Ledgers;
+pub use capture::{ContractCode, Ledgers};
 pub use network::Network;
 pub use rpc::{CurrentEntry, CurrentState, Rpc, RpcLedgerSource};
 pub use state::Rebuilder;

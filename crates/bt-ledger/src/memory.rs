@@ -9,9 +9,9 @@ use tokio::sync::{OnceCell, Semaphore};
 use crate::view::{LedgerSource, LedgerView};
 
 /// A decoded ledger takes tens of megabytes, so only a few are kept.
-const KEEP: usize = 12;
+const KEEP: usize = 8;
 /// Downloads and decodes running at once.
-const PARALLEL: usize = 16;
+const PARALLEL: usize = 8;
 
 type Slot = Arc<OnceCell<Arc<LedgerView>>>;
 
@@ -42,7 +42,10 @@ impl RecentLedgers {
             }
             slots.push_back((seq, Slot::default()));
         }
-        slots.back().map(|(_, slot)| slot.clone()).unwrap_or_default()
+        slots
+            .back()
+            .map(|(_, slot)| slot.clone())
+            .unwrap_or_default()
     }
 
     pub async fn ledger(&self, seq: u32) -> Result<Arc<LedgerView>, SourceError> {
