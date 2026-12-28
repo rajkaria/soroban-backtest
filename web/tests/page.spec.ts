@@ -45,6 +45,13 @@ test("the theft is replayed on the fixed code, with totals from the report", asy
   const cells = page.locator("#theft-cells .cell");
   await expect(cells).toHaveCount(thefts.length);
   await expect(cells.getByText("succeeded")).toHaveCount(thefts.length);
+  // A call that could not be judged never shows the result of its unmatched replay.
+  const earlier = page.locator("#earlier-cells .cell");
+  const expectNoFailure = async () => {
+    await expect(earlier.getByText("not judged")).toHaveCount(theft.counts.unknown);
+    await expect(earlier.getByText("failed")).toHaveCount(0);
+  };
+  await expectNoFailure();
 
   await page.getByRole("button", { name: "Replay on the fixed code" }).click();
   await expect(cells.getByText("rejected")).toHaveCount(thefts.length);
@@ -54,6 +61,7 @@ test("the theft is replayed on the fixed code, with totals from the report", asy
   await page.getByRole("button", { name: "Show the original again" }).click();
   await expect(cells.getByText("succeeded")).toHaveCount(thefts.length);
   await expect(page.locator("#taken")).toHaveText(stolen(theft, "original"));
+  await expectNoFailure();
   expect(problems).toEqual([]);
 });
 

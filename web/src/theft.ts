@@ -29,6 +29,8 @@ function paidOut(report: Report, rows: TxVerdict[], asset: string): Payout {
 }
 
 function outcome(row: TxVerdict, replayed: boolean): string {
+  // The original run did not match the chain, so what it did says nothing about that day.
+  if (row.verdict.kind === "unknown") return verdictText(row).toLowerCase();
   if (!replayed) return row.original.succeeded ? "succeeded" : "failed";
   if (row.verdict.kind === "newly_failing") return "rejected";
   return verdictText(row).toLowerCase();
