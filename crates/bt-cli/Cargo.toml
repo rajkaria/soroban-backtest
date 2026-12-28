@@ -1,0 +1,29 @@
+[package]
+name = "bt-cli"
+default-run = "backtest"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "backtest"
+path = "src/main.rs"
+
+[dependencies]
+axum.workspace = true
+base64.workspace = true
+bt-types.workspace = true
+bt-ledger.workspace = true
+bt-engine.workspace = true
+bt-report.workspace = true
+clap.workspace = true
+futures.workspace = true
+hex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+stellar-strkey.workspace = true
+stellar-xdr.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
