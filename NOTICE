@@ -1,0 +1,20 @@
+Backtest
+Copyright 2026 The Backtest authors
+
+The code in this repository is licensed under the Apache License 2.0 (see LICENSE).
+
+It bundles two compiled releases of the Comet AMM contract as test data. They are
+separate works under the GNU Affero General Public License v3.0 and are not
+linked into the program: `backtest` runs them in a sandbox, as the network does.
+
+  fixtures/wasm/comet-v1.0.0.wasm
+    The code of the Comet BLND/USDC pool on Stellar mainnet.
+    sha256 8abc28913035c07411ed5d134e6bfeab4723d97ddd4d1a22a0605d35c94d1a36
+
+  fixtures/wasm/comet-v1.1.0.wasm
+    Release v1.1.0, the version with the fix.
+    sha256 d735c3395f59510172cf5cf838823a1389b97cfec6bf24e580e9bd77d2b3e687
+    Source commit b3a2d827ed6c158341f8e67ea91eb3b0395d3871
+
+  Licence: AGPL-3.0
+  Source:  https://github.com/CometDEX/comet-contracts-v1
