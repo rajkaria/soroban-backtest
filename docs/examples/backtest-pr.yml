@@ -17,8 +17,9 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - uses: stellar/stellar-cli@v30.1.0
       - run: rustup target add wasm32v1-none
-      - run: cargo build --release --target wasm32v1-none
+      - run: stellar contract build
       - uses: actions/checkout@v4
         with:
           repository: rajkaria/soroban-backtest

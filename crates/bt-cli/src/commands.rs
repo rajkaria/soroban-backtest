@@ -40,7 +40,7 @@ pub fn open(network: Network) -> Result<Ledgers, CommandError> {
     Ok(Ledgers::open(network, DiskCache::new(default_cache_dir()))?)
 }
 
-fn require_contract_id(target: &str) -> Result<(), CommandError> {
+pub(crate) fn require_contract_id(target: &str) -> Result<(), CommandError> {
     if target.parse::<stellar_xdr::ContractId>().is_err() {
         return Err(usage(format!(
             "`{target}` is not a contract ID; it should start with C and have 56 characters"

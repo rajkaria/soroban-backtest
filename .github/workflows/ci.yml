@@ -44,7 +44,9 @@ jobs:
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo test --workspace --locked
-      - run: cargo build --release --locked --target wasm32v1-none
+      # The Soroban SDK builds contracts only through the Stellar CLI.
+      - uses: stellar/stellar-cli@v30.1.0
+      - run: stellar contract build --locked
 
   web:
     runs-on: ubuntu-24.04

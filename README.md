@@ -60,10 +60,10 @@ Measured on 28 December 2026. "Reproduced" means the original code gave exactly 
 
 | Contract | Calls | Reproduced | Time | Not judged because |
 |---|---|---|---|---|
-| Blend pool `CAJJZSGM…XBXBD` | 50 | 50 | 17 s | |
-| Comet BLND/USDC pool `CAS3FL6T…RVEAM` | 35, all it had in 7 days | 35 | 30 s | |
-| `CBAKAZUE…NIQWAO` | 50 | 50 | 9 s | |
-| `CCSPXH3T…GESW7YF` | 50 | 49 | 6 s | 1 ran out of a declared resource limit |
+| Blend pool `CAJJZSGM…XBXBD` | 50 | 50 | 19 s | |
+| Comet BLND/USDC pool `CAS3FL6T…RVEAM` | 35, all it had in 7 days | 35 | 19 s | |
+| `CBAKAZUE…NIQWAO` | 50 | 50 | 8 s | |
+| `CCSPXH3T…GESW7YF` | 50 | 50 | 6 s | An earlier run that day had 49: 1 ran out of a declared resource limit |
 | `CA526Y2N…PHDXUSG` | 50 | 50 | 10 s | |
 | The bundled theft capture | 56 | 55 | offline | 1 read an entry that has since expired |
 

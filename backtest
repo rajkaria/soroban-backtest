@@ -18,25 +18,29 @@ sha256() {
   if command -v sha256sum >/dev/null; then sha256sum "$1"; else shasum -a 256 "$1"; fi | cut -d' ' -f1
 }
 
-# Prints the path of a checked binary, or fails.
+# Prints the path of a checked binary, or fails. Bash ignores `set -e` in here,
+# because the call is a condition, so each step says what to do when it fails.
 release_binary() {
   [ -n "$target" ] && [ -z "${BACKTEST_FROM_SOURCE:-}" ] || return 1
   local dir=$root/target/release-binary name=backtest-$version-$target
   local sums=$dir/$name.sha256 binary=$dir/$name
-  mkdir -p "$dir"
+  mkdir -p "$dir" || return 1
+  # Some versions of curl report success after a 404 when given --retry, so look
+  # for the file itself.
   if [ ! -f "$binary" ] || [ ! -f "$sums" ]; then
     curl -fsSL --retry 2 -o "$sums.part" "$base/$name.sha256" 2>/dev/null || return 1
+    [ -s "$sums.part" ] || return 1
     echo "downloading $name" >&2
     curl -fsSL --retry 2 -o "$binary.part" "$base/$name" || return 1
-    mv "$sums.part" "$sums"
-    mv "$binary.part" "$binary"
+    [ -s "$binary.part" ] || return 1
+    mv "$sums.part" "$sums" && mv "$binary.part" "$binary" || return 1
   fi
   if [ "$(sha256 "$binary")" != "$(cut -d' ' -f1 "$sums")" ]; then
     echo "the checksum of $name does not match; building from source instead" >&2
     rm -f "$binary" "$sums"
     return 1
   fi
-  chmod +x "$binary"
+  chmod +x "$binary" || return 1
   echo "$binary"
 }
 

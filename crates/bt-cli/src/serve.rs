@@ -88,6 +88,10 @@ async fn start(State(app): State<Arc<App>>, Json(request): Json<RunRequest>) -> 
         Ok(new) => new,
         Err(text) => return problem(StatusCode::BAD_REQUEST, &text),
     };
+    let contract = request.contract.trim().to_string();
+    if let Err(error) = commands::require_contract_id(&contract) {
+        return problem(StatusCode::BAD_REQUEST, &error.to_string());
+    }
     let id = {
         let mut jobs = app.jobs();
         if jobs.iter().any(|job| job.result.is_none()) {
@@ -106,7 +110,10 @@ async fn start(State(app): State<Arc<App>>, Json(request): Json<RunRequest>) -> 
         jobs.len() - 1
     };
     let worker = app.clone();
-    let run = tokio::spawn(async move {
+    // Replaying is mostly computation. On a thread of its own it cannot hold up
+    // the threads that serve the page and fetch ledgers.
+    let runtime = tokio::runtime::Handle::current();
+    let run = tokio::task::spawn_blocking(move || {
         let search = Search {
             limit: TRANSACTIONS_PER_RUN,
             from: None,
@@ -117,8 +124,8 @@ async fn start(State(app): State<Arc<App>>, Json(request): Json<RunRequest>) -> 
             let mut jobs = worker.jobs();
             (jobs[id].done, jobs[id].total) = (done, total);
         };
-        let contract = request.contract.trim();
-        let report = commands::run(&worker.ledgers, contract, new, &search, &progress).await;
+        let run = commands::run(&worker.ledgers, &contract, new, &search, &progress);
+        let report = runtime.block_on(run);
         report.map(|r| to_json(&r)).map_err(|e| e.to_string())
     });
     // Waiting in a second task turns a crash into a failed job, not a stuck one.
@@ -258,6 +265,11 @@ mod tests {
         )
     }
 
+    fn run_request(wasm: &str) -> String {
+        let pool = "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM";
+        format!(r#"{{"contract":"{pool}","wasm":"{wasm}"}}"#)
+    }
+
     #[track_caller]
     fn assert_status(reply: &str, status: u16) {
         assert!(reply.starts_with(&format!("HTTP/1.1 {status} ")), "{reply}");
@@ -308,7 +320,7 @@ mod tests {
             total: 2,
             result: None,
         });
-        let reply = send(&app, post(r#"{"contract":"C"}"#, "application/json")).await;
+        let reply = send(&app, post(&run_request("AA=="), "application/json")).await;
         assert_status(&reply, 409);
         let state = send(&app, get("/api/run/0", LOCAL)).await;
         assert!(
@@ -318,9 +330,18 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn a_failed_replay_gives_its_reason() {
+    async fn a_bad_contract_id_is_refused_at_once() {
         let app = app();
         let reply = send(&app, post(r#"{"contract":"GABC"}"#, "application/json")).await;
+        assert_status(&reply, 400);
+        assert!(reply.contains("is not a contract ID"), "{reply}");
+        assert!(app.jobs().is_empty());
+    }
+
+    #[tokio::test]
+    async fn a_failed_replay_gives_its_reason() {
+        let app = app();
+        let reply = send(&app, post(&run_request("AA=="), "application/json")).await;
         assert_status(&reply, 202);
         let state = loop {
             let state = send(&app, get("/api/run/0", LOCAL)).await;
@@ -328,7 +349,7 @@ mod tests {
                 break state;
             }
         };
-        assert!(state.contains("is not a contract ID"), "{state}");
+        assert!(state.contains("is not a WASM file"), "{state}");
         assert_status(&send(&app, get("/api/run/7", LOCAL)).await, 404);
     }
 
