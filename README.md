@@ -4,7 +4,11 @@ Before you upgrade a Stellar contract, run the new code against the real transac
 
 Backtest finds a contract's recent calls on the public network, rebuilds the state each one saw, and runs it twice: on the original code and on yours. It then lists the accounts whose balance, result or stored data comes out differently, and the calls that would now fail.
 
-## Try it
+**Who it is for:** the engineer or multisig signer who has to approve a contract upgrade. Tests cover the cases your team thought of; Backtest covers the calls your users really made.
+
+## How to run
+
+From a clone of this repository:
 
 ```bash
 ./backtest demo

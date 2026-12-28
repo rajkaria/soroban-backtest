@@ -1,6 +1,6 @@
 # Backtest: build spec
 
-Written 28 Dec 2026, 01:00 IST. Execute with `/boil-the-ocean:boil-ocean docs/SPEC.md`. Decisions here are final unless Sprint 0 disproves them; log any change in `.ocean/DECISIONS.md`.
+Written 28 Dec 2026, before the code. Decisions here hold unless Sprint 0 disproves them.
 
 Labels used below: **[V]** checked against live data or source on 28 Dec 2026. **[S]** read in source code, not run. **[U]** unverified; Sprint 0 must settle it.
 
@@ -219,42 +219,15 @@ Default: newest 200 transactions in the last 7 days, from `getEvents`. Any ledge
 
 Every report prints its coverage, for example: "148 found by events, 57 more in the same ledgers. Failed or silent calls elsewhere are not included; use `--scan`." Never write "every transaction" for a default run.
 
-## 5. Setup and disk
+## 5. Setup
 
-The internal disk has 4.7 GB free and swaps heavily. `/Volumes/Raj SSD` has 201 GB free, but is ExFAT, which lacks the permissions and links a toolchain needs. So: one new APFS image file on it. Touch nothing else there.
+Rust 1.92.0 comes from `rust-toolchain.toml`, with clippy, rustfmt and the `wasm32v1-none` target for the contracts. Contracts are built with Stellar CLI 30.1.0. The page needs Bun.
 
-```bash
-test -e "/Volumes/Raj SSD/backtest-build.sparseimage" || hdiutil create -size 60g -type SPARSE -fs APFS -volname BacktestBuild "/Volumes/Raj SSD/backtest-build.sparseimage"
-```
-```bash
-hdiutil attach -nobrowse "/Volumes/Raj SSD/backtest-build.sparseimage"
-```
-
-`scripts/dev-env.sh` (commit it; source it in every shell):
-
-```bash
-B=/Volumes/BacktestBuild
-if ! mount | grep -q " on $B "; then echo "Build volume is not mounted; see docs/SPEC.md section 5" >&2; return 1; fi
-export RUSTUP_HOME=$B/rustup CARGO_HOME=$B/cargo CARGO_TARGET_DIR=$B/target
-export BACKTEST_CACHE=$B/cache TMPDIR=$B/tmp CARGO_BUILD_JOBS=4 CARGO_INCREMENTAL=0
-export PATH=$RUSTUP_HOME/toolchains/1.92.0-aarch64-apple-darwin/bin:$B/bin:$PATH
-mkdir -p "$RUSTUP_HOME" "$CARGO_HOME" "$BACKTEST_CACHE" "$TMPDIR" "$B/bin"
-```
-```bash
-source scripts/dev-env.sh && /opt/homebrew/bin/rustup toolchain install 1.92.0 --profile minimal -c clippy -c rustfmt -t wasm32v1-none
-```
-
-Stellar CLI 30.1.0: `stellar-cli-30.1.0-aarch64-apple-darwin.tar.gz` from the `stellar/stellar-cli` GitHub release, sha256 `e3934674dbc787e9800f1a117b10184624eb54ba8c664407b848f81875d6c2da`. Check the hash, then unpack to `/Volumes/BacktestBuild/bin`. A hook blocks `curl` and `node` in the shell: download with `bun` and `fetch`, or `gh release download`. Do not edit hooks.
-
-Commit `rust-toolchain.toml` (channel 1.92.0) for other people's machines. Add `target/` to `.gitignore`. That file already ignores `dist/`, `build/`, `out/`, `cache/` and `artifacts/` at any depth, so do not name source folders that way.
-
-**If the SSD is unplugged:** stop cargo and commit source (the repo is on the internal disk). Replug, attach again, run `diskutil verifyVolume /Volumes/BacktestBuild`; if damaged, delete only `backtest-build.sparseimage` and recreate it. **If the SSD is gone for good:** build and test in GitHub Actions from a branch, and use its binaries. Do not build on the internal disk with under 10 GB free.
-
-**Before finishing:** `hdiutil detach /Volumes/BacktestBuild`. Leave the image in place.
+A release build with both hosts needs several gigabytes of disk. `scripts/dev-env.sh` is optional: it keeps toolchains, caches and build output on a separate volume, and `scripts/verify.sh` uses it only when that volume is mounted.
 
 ## 6. Sprint 0: go or no-go
 
-**Decide by Mon 28 Dec 18:00 IST.** Goal: prove replay is exact.
+Goal: prove replay is exact.
 
 **Files:** root `Cargo.toml`, `rust-toolchain.toml`, `scripts/dev-env.sh`, `crates/bt-types/**`, the first working parts of `crates/bt-ledger/**` and `crates/bt-engine/**`, `fixtures/**`.
 
@@ -286,7 +259,7 @@ GO
 
 Debug a mismatch in this order: cost parameters, a wrong read-only entry, same-ledger ordering, source account after fees, PRNG seed, event encoding.
 
-**No-go:** if any gate is red at 18:00, run `ocean.sh block` with the numbers, commit, tell Raj, and stop. Do not lower a gate, swap transactions, or start another idea. The backup is his decision.
+**No-go:** if any gate is red, report the numbers and stop. Do not lower a gate or swap transactions.
 
 ## 7. Later sprints
 
@@ -349,18 +322,7 @@ Theft: 36 of 36 rejected by the new code. USDC taken: 717,518.9234092 -> 0
 - **Owner:** lead session. **Needs:** all.
 - Generate and commit the live 7-day Comet report; put it on the site. Review for dead code, vague errors, `unwrap` on outside data, oversized files. Check every README number against a file or command. Time a fresh clone.
 
-## 8. Schedule and cut order
-
-| By (IST) | Gate |
-|---|---|
-| Mon 28 Dec 18:00 | Sprint 0 go or no-go |
-| Mon 28 Dec 22:00 | Full loop live on a public URL: theft capture, both versions, report page |
-| Tue 29 Dec 08:00 | DoraHacks draft text ready in the internal folder |
-| Tue 29 Dec 15:00 | Feature freeze; fresh-clone run passes |
-| Tue 29 Dec 21:00 | Ready to submit |
-| **Wed 30 Dec 01:30** | **Deadline** (29 Dec 20:00 UTC) |
-
-Order of work: Sprint 0; then 1, 2 and 3 with a static Sprint 5 page for the 22:00 gate; then 4, 6, 7, 8.
+## 8. Cut order
 
 **Cut in this order when late:**
 1. Pull request comment example
@@ -373,20 +335,9 @@ Order of work: Sprint 0; then 1, 2 and 3 with a static Sprint 5 page for the 22:
 
 **Never cut:** the original-code match, unknowns shown with reasons, any contract ID from the CLI, the offline demo, the theft on both versions, tests and CI.
 
-## 9. Submission requirements
+## 9. What the README must say
 
 - One command from a fresh clone: `./backtest demo`. No wallet, key or account.
-- README, in order: what it does; the command and its real output; public URL; how it works in five lines; results table with match rates, including poor ones; testnet contract IDs and transaction hashes; the theft hashes; limits; tests and layout.
-- Limits to state: testnet contracts, not audited; each transaction is replayed alone; default discovery misses failed and silent calls; Protocols 27 and 30 only; migrations are not run; unknowns are not passes; a clean report is not proof of safety.
+- Match rates, including poor ones; testnet contract IDs and transaction hashes; the theft hashes.
+- Limits: testnet contracts, not audited; each transaction is replayed alone; default discovery misses failed and silent calls; Protocols 27 and 30 only; migrations are not run; unknowns are not passes; a clean report is not proof of safety.
 - Do not claim to be the first replay tool. The claim is: a contract's recent history against new code, with the affected accounts listed.
-- Code quality carries 20 of 100 points: small modules, typed errors, no warnings, tests that would fail if the rule were wrong, commits that explain themselves.
-- Strategy, competitor notes and form answers stay in `~/Projects/soroban-backtest-internal/`.
-
-## 10. Only Raj can do
-
-1. Decide what happens on a no-go.
-2. Make the repo public (before the 21:00 gate; judges and `./backtest` downloads need it).
-3. Submit on DoraHacks, and complete identity and tax steps if a prize is awarded.
-4. Log in to Vercel, if the CLI on this Mac is not already signed in. If it is not, finish everything else and ask once.
-5. Keep the SSD plugged in and the Mac awake.
-6. Approve any spending. The plan needs none: testnet funds are free, and mainnet is only read.
