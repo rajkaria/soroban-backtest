@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Backtest: replay a Stellar contract's past on its new code</title>
+    <meta
+      name="description"
+      content="Before you upgrade a Stellar contract, run the new code against the real transactions the old code handled, and see whose outcome changes."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%231f4b99' d='M2 3h5v2H2zM2 7h5v2H2zM2 11h5v2H2z'/><path fill='%23b3261e' d='M9 3h5v2H9zM9 7h3v2H9zM9 11h5v2H9z'/></svg>"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the replay</a>
+    <header class="top">
+      <span class="wordmark">Backtest</span>
+      <nav aria-label="Page">
+        <a href="#reports">Reports</a>
+        <a href="#own">Your contract</a>
+        <a href="https://github.com/rajkaria/soroban-backtest">Source</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section id="theft" class="theft" aria-live="polite"><p class="loading">Loading the replay…</p></section>
+      <section id="reports" class="reports"></section>
+      <section id="own" class="own"></section>
+      <section id="limits" class="limits"></section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
