@@ -51,5 +51,6 @@ command -v cargo >/dev/null || {
   echo "no release binary for this machine, and Rust is not installed: see https://rustup.rs" >&2
   exit 127
 }
-echo "building from source; the first time takes several minutes" >&2
+[ -x "${CARGO_TARGET_DIR:-$root/target}/release/backtest" ] ||
+  echo "building from source; the first time takes several minutes" >&2
 exec cargo run --quiet --release --locked --manifest-path "$root/Cargo.toml" -p bt-cli --bin backtest -- "$@"
