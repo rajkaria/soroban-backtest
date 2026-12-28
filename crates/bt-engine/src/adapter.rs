@@ -15,14 +15,15 @@ use super::env::e2e_invoke::{
     invoke_host_function_in_recording_mode, InvokeHostFunctionRecordingModeResult,
     RecordingInvocationAuthMode,
 };
-use super::env::storage::{EntryWithLiveUntil, SnapshotSource};
+use super::env::storage::{EntryWithLiveUntil, SnapshotSource, Storage};
 use super::env::xdr::{
     AccountId, ContractCostParams, ContractCostType, ContractDataDurability, ContractEventBody,
     ContractExecutable, ContractId, DiagnosticEvent, Hash, HostFunction, LedgerEntry,
     LedgerEntryData, LedgerKey, LedgerKeyContractCode, LedgerKeyContractData, Limits, ReadXdr,
     ScAddress, ScError, ScErrorCode, ScVal, SorobanAuthorizationEntry, WriteXdr,
 };
-use super::env::{HostError, LedgerInfo};
+use super::env::{Host, HostError, LedgerInfo, ModuleCache};
+use super::error_names::error_name;
 
 type Entries = BTreeMap<LedgerKey, Option<EntryWithLiveUntil>>;
 
@@ -70,13 +71,41 @@ pub(super) fn ledger_info(capture: &Capture) -> LedgerInfo {
 
 pub(super) fn budget(capture: &Capture) -> Result<Budget, EngineError> {
     let limits = &capture.ledger.limits;
-    Budget::try_from_configs(
-        limits.tx_max_instructions,
-        limits.tx_memory_limit,
+    budget_of(capture, limits.tx_max_instructions, limits.tx_memory_limit)
+}
+
+/// The network's cost parameters with the given limits. The host books work that
+/// validators do outside a transaction, such as compiling contracts, to a shadow
+/// budget. That one gets no limit, or a call the chain accepted could fail here.
+fn budget_of(capture: &Capture, instructions: u64, memory: u64) -> Result<Budget, EngineError> {
+    let limits = &capture.ledger.limits;
+    Budget::try_from_configs_with_shadow_limits(
+        instructions,
+        memory,
+        u64::MAX,
+        u64::MAX,
         decode::<ContractCostParams>(&limits.cpu_params, "CPU cost parameters")?,
         decode::<ContractCostParams>(&limits.mem_params, "memory cost parameters")?,
     )
     .map_err(|e| EngineError::Setup(e.error_text()))
+}
+
+/// Compiles every contract in the capture. Validators keep code compiled between
+/// transactions, so no transaction pays for it.
+pub(super) fn module_cache(capture: &Capture) -> Result<ModuleCache, EngineError> {
+    let unlimited = budget_of(capture, u64::MAX, u64::MAX)?;
+    let host = Host::with_storage_and_budget(Storage::default(), unlimited);
+    let setup = |e: HostError| EngineError::Setup(e.error_text());
+    let cache = ModuleCache::new(&host).map_err(setup)?;
+    for entry in capture.entries.iter().filter_map(|s| s.entry.as_ref()) {
+        let entry = decode::<LedgerEntry>(entry, "ledger entry")?;
+        if let LedgerEntryData::ContractCode(code) = entry.data {
+            cache
+                .parse_and_cache_module_simple(&host, capture.ledger.protocol, code.code.as_slice())
+                .map_err(setup)?;
+        }
+    }
+    Ok(cache)
 }
 
 /// Contracts cannot read a TTL, so an unknown or stale one is raised to the
@@ -168,7 +197,7 @@ fn upload(capture: &Capture, wasm: &[u8]) -> Result<LedgerEntry, EngineError> {
         .result
         .map_err(|e| EngineError::UploadRejected(e.error_text()))?;
     if let Err(error) = &result.invoke_result {
-        let failure = describe_failure(error, &raw.diagnostics);
+        let failure = describe_failure(error, &raw.diagnostics, &raw.snapshot.entries);
         return Err(EngineError::UploadRejected(failure.message));
     }
     result
@@ -176,7 +205,9 @@ fn upload(capture: &Capture, wasm: &[u8]) -> Result<LedgerEntry, EngineError> {
         .iter()
         .filter_map(|change| change.encoded_new_value.as_ref())
         .map(|bytes| decode::<LedgerEntry>(bytes, "uploaded code entry"))
-        .find(|entry| !matches!(entry, Ok(e) if !matches!(e.data, LedgerEntryData::ContractCode(_))))
+        .find(
+            |entry| !matches!(entry, Ok(e) if !matches!(e.data, LedgerEntryData::ContractCode(_))),
+        )
         .unwrap_or_else(|| {
             Err(EngineError::UploadRejected(
                 "the host returned no code entry".into(),
@@ -265,12 +296,22 @@ pub(super) fn run(capture: &Capture, code: &CodeChoice) -> Result<RunOutcome, En
     let result = match raw.result {
         Ok(result) => result,
         Err(error) => {
-            outcome.result = Err(describe_failure(&error, &raw.diagnostics));
+            outcome.result = Err(describe_failure(
+                &error,
+                &raw.diagnostics,
+                &raw.snapshot.entries,
+            ));
             return Ok(outcome);
         }
     };
     match &result.invoke_result {
-        Err(error) => outcome.result = Err(describe_failure(error, &raw.diagnostics)),
+        Err(error) => {
+            outcome.result = Err(describe_failure(
+                error,
+                &raw.diagnostics,
+                &raw.snapshot.entries,
+            ))
+        }
         Ok(value) => {
             let value = encode(value, "return value")?;
             for event in &result.contract_events {
@@ -334,7 +375,7 @@ fn is_echo(error: &ScError) -> bool {
     )
 }
 
-/// The error and first text of an `error` diagnostic event.
+/// The error and text of an `error` diagnostic event.
 fn error_event(event: &DiagnosticEvent) -> Option<(ScError, Option<String>)> {
     let ContractEventBody::V0(body) = &event.event.body;
     let [ScVal::Symbol(name), ScVal::Error(error), ..] = body.topics.as_slice() else {
@@ -343,30 +384,55 @@ fn error_event(event: &DiagnosticEvent) -> Option<(ScError, Option<String>)> {
     if name.0.as_slice() != b"error" {
         return None;
     }
-    let text = match &body.data {
-        ScVal::String(text) => Some(text.0.to_utf8_string_lossy()),
-        ScVal::Vec(Some(items)) => items.iter().find_map(|item| match item {
-            ScVal::String(text) => Some(text.0.to_utf8_string_lossy()),
-            _ => None,
-        }),
-        _ => None,
+    let parts = match &body.data {
+        ScVal::Vec(Some(items)) => items.as_slice(),
+        single => std::slice::from_ref(single),
     };
-    Some((error.clone(), text))
+    let words: Vec<String> = parts.iter().filter_map(word).collect();
+    Some((error.clone(), (!words.is_empty()).then(|| words.join(": "))))
 }
 
-fn describe_failure(error: &HostError, diagnostics: &[DiagnosticEvent]) -> RunFailure {
-    let events = diagnostics
+/// A part of a diagnostic message a reader can use.
+fn word(part: &ScVal) -> Option<String> {
+    match part {
+        ScVal::String(text) => Some(text.0.to_utf8_string_lossy()),
+        ScVal::Symbol(name) => Some(name.0.to_utf8_string_lossy()),
+        ScVal::Address(address) => Some(address.to_string()),
+        ScVal::U32(number) => Some(number.to_string()),
+        _ => None,
+    }
+}
+
+/// Every caller reports the error again, so the first report of an unbroken
+/// run is the one from where it happened, with the most telling text.
+fn first_report(events: &[(bool, (ScError, Option<String>))], cause: &ScError) -> Option<String> {
+    let last = events.iter().rposition(|(_, (error, _))| error == cause)?;
+    let run = events[..=last].iter().rev();
+    run.take_while(|(is_echo, (error, _))| *is_echo || error == cause)
+        .filter(|(_, (error, _))| error == cause)
+        .last()
+        .and_then(|(_, (_, text))| text.clone())
+}
+
+fn describe_failure(
+    error: &HostError,
+    diagnostics: &[DiagnosticEvent],
+    entries: &Entries,
+) -> RunFailure {
+    let events: Vec<_> = diagnostics
         .iter()
         .filter_map(error_event)
-        .map(|(e, text)| (is_echo(&e), (e, text)));
+        .map(|(e, text)| (is_echo(&e), (e, text)))
+        .collect();
     let top = ScError::try_from(error).ok();
     // A budget error stops the run, so nothing recorded before it is the cause.
     let budget_error = matches!(top, Some(ScError::Budget(_)));
     let cause = (!budget_error)
-        .then(|| bt_types::closest_cause(events.collect::<Vec<_>>().into_iter()))
+        .then(|| bt_types::closest_cause(events.iter().cloned()))
         .flatten()
-        .or(top.map(|e| (e, None)));
-    let Some((cause, text)) = cause else {
+        .map(|(error, _)| error)
+        .or(top);
+    let Some(cause) = cause else {
         return RunFailure {
             kind: FailureKind::Host,
             error: None,
@@ -380,16 +446,58 @@ fn describe_failure(error: &HostError, diagnostics: &[DiagnosticEvent]) -> RunFa
         ScError::Budget(_) => FailureKind::Budget,
         _ => FailureKind::Host,
     };
-    let name = match &cause {
-        ScError::Contract(code) => format!("contract error #{code}"),
-        other => format!("{other:?}"),
+    let message = match (&cause, first_report(&events, &cause)) {
+        (ScError::Contract(code), _) => match error_name(entries, diagnostics, *code) {
+            Some(name) => format!("contract error {code} ({name})"),
+            None => format!("contract error {code}"),
+        },
+        (_, Some(text)) => text,
+        (other, None) => format!("{other:?}"),
     };
     RunFailure {
         kind,
-        message: match text {
-            Some(text) => format!("{name}: {text}"),
-            None => name,
-        },
+        message,
         error: ScVal::Error(cause).to_xdr(Limits::none()).ok(),
     }
+}
+
+/// How many contracts were waiting on `contract` at its deepest call: 0 when only
+/// the transaction itself called it, `None` when nothing did.
+#[cfg(test)]
+#[allow(dead_code)] // the bundled capture is all Protocol 27, so only that host tests it
+pub(super) fn callers_above(
+    capture: &Capture,
+    contract: &str,
+) -> Result<Option<usize>, EngineError> {
+    let function = decode::<HostFunction>(&capture.tx.host_function, "host function")?;
+    let auth = capture
+        .tx
+        .auth
+        .iter()
+        .map(|bytes| decode::<SorobanAuthorizationEntry>(bytes, "authorization entry"))
+        .collect::<Result<Vec<_>, _>>()?;
+    let ScAddress::Contract(ContractId(Hash(wanted))) = contract_address(contract)? else {
+        return Err(EngineError::BadCapture("contract ID"));
+    };
+    let raw = invoke(capture, &function, auth, load_entries(capture)?)?;
+    let (mut open, mut deepest) = (0_usize, None);
+    for event in &raw.diagnostics {
+        let ContractEventBody::V0(body) = &event.event.body;
+        let mut topics = body.topics.iter();
+        match (topics.next(), topics.next()) {
+            (Some(ScVal::Symbol(name)), Some(ScVal::Bytes(id)))
+                if name.0.as_slice() == b"fn_call" =>
+            {
+                if id.0.as_slice() == wanted {
+                    deepest = deepest.max(Some(open));
+                }
+                open += 1;
+            }
+            (Some(ScVal::Symbol(name)), _) if name.0.as_slice() == b"fn_return" => {
+                open = open.saturating_sub(1);
+            }
+            _ => {}
+        }
+    }
+    Ok(deepest)
 }

@@ -3,6 +3,8 @@
 #[path = "../adapter.rs"]
 mod adapter;
 mod enforcing;
+#[path = "../error_names.rs"]
+mod error_names;
 
 use bt_types::{Capture, CodeChoice, Engine, EngineError, RunOutcome};
 use host30 as env;

@@ -4,7 +4,7 @@ use std::collections::BTreeMap;
 
 use bt_types::{Capture, EngineError};
 
-use super::adapter::{budget, decode, encode, ledger_info, usable_ttl, ErrorText};
+use super::adapter::{budget, decode, encode, ledger_info, module_cache, usable_ttl, ErrorText};
 use super::env::e2e_invoke::{entry_size_for_rent, invoke_host_function, TtlLedgerEntryMeta};
 use super::env::xdr::{LedgerEntry, LedgerKey, SorobanResources};
 use crate::EnforcedOutcome;
@@ -16,7 +16,11 @@ pub fn run_enforcing(capture: &Capture) -> Result<EnforcedOutcome, EngineError> 
     let sizing_budget = budget(capture)?;
     let mut entries = Vec::new();
     let footprint = &resources.footprint;
-    for key in footprint.read_only.iter().chain(footprint.read_write.iter()) {
+    for key in footprint
+        .read_only
+        .iter()
+        .chain(footprint.read_write.iter())
+    {
         let state = states.get(&encode(key, "footprint key")?);
         let Some((state, bytes)) = state.and_then(|s| Some((s, s.entry.as_ref()?))) else {
             entries.push((None, None));
@@ -52,7 +56,7 @@ pub fn run_enforcing(capture: &Capture) -> Result<EnforcedOutcome, EngineError> 
         capture.tx.prng_seed.to_vec(),
         &mut Vec::new(),
         None,
-        None,
+        Some(module_cache(capture)?),
     )
     .map_err(setup)?;
     let value = result.encoded_invoke_result.ok();

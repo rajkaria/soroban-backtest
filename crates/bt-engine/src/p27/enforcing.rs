@@ -5,7 +5,7 @@ use std::collections::BTreeMap;
 use bt_types::{Capture, EngineError};
 use sha2::{Digest, Sha256};
 
-use super::adapter::{budget, decode, encode, ledger_info, usable_ttl, ErrorText};
+use super::adapter::{budget, decode, encode, ledger_info, module_cache, usable_ttl, ErrorText};
 use super::env::e2e_invoke::invoke_host_function;
 use super::env::xdr::{Hash, LedgerKey, SorobanResources, TtlEntry};
 use crate::EnforcedOutcome;
@@ -16,7 +16,11 @@ pub fn run_enforcing(capture: &Capture) -> Result<EnforcedOutcome, EngineError> 
     let mut entries = Vec::new();
     let mut ttls = Vec::new();
     let footprint = &resources.footprint;
-    for key in footprint.read_only.iter().chain(footprint.read_write.iter()) {
+    for key in footprint
+        .read_only
+        .iter()
+        .chain(footprint.read_write.iter())
+    {
         let key_xdr = encode(key, "footprint key")?;
         let Some(state) = states.get(&key_xdr) else {
             continue;
@@ -41,14 +45,14 @@ pub fn run_enforcing(capture: &Capture) -> Result<EnforcedOutcome, EngineError> 
         capture.tx.resources.clone(),
         &[],
         capture.tx.source_account.clone(),
-        capture.tx.auth.iter().cloned(),
+        capture.tx.auth.clone().into_iter(),
         ledger_info(capture),
         entries.into_iter(),
         ttls.into_iter(),
         capture.tx.prng_seed.to_vec(),
         &mut Vec::new(),
         None,
-        None,
+        Some(module_cache(capture)?),
     )
     .map_err(|e| EngineError::Setup(e.error_text()))?;
     let value = result.encoded_invoke_result.ok();

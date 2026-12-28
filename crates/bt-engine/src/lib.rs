@@ -3,13 +3,16 @@
 //! Protocol 27 and 30 need different `soroban-env-host` majors. `adapter.rs` is
 //! compiled once against each; the few differences live in `p27` and `p30`.
 
+// Deliberate: one adapter, compiled against two versions of the host.
+#![allow(clippy::duplicate_mod)]
+
 mod p27;
 mod p30;
 mod pool;
+mod wasm;
 
 use bt_types::{Capture, CodeChoice, Engine, EngineError, Hash32, RunOutcome, Xdr};
 use sha2::{Digest, Sha256};
-
 
 pub use pool::{run_all, Job};
 
