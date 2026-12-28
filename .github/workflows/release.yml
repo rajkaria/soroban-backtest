@@ -1,0 +1,39 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  binaries:
+    strategy:
+      matrix:
+        include:
+          - { os: macos-15, target: aarch64-apple-darwin }
+          - { os: ubuntu-22.04, target: x86_64-unknown-linux-gnu }
+          - { os: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: The tag must be the version ./backtest will ask for
+        run: grep -q "^version = \"${GITHUB_REF_NAME#v}\"" Cargo.toml
+      - run: rustup show active-toolchain || rustup toolchain install
+      - run: cargo build --release --locked -p bt-cli --bin backtest
+      - name: Check the binary, then name and hash it
+        run: |
+          target/release/backtest demo | tail -1 | grep -qF "36 of 36 rejected"
+          name=backtest-${GITHUB_REF_NAME#v}-${{ matrix.target }}
+          mkdir dist
+          cp target/release/backtest "dist/$name"
+          cd dist
+          if command -v sha256sum; then sha256sum "$name"; else shasum -a 256 "$name"; fi | tail -1 > "$name.sha256"
+          cat "$name.sha256"
+      - name: Upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes || true
+          gh release upload "$GITHUB_REF_NAME" dist/* --clobber

@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# Runs Backtest from a clone. Uses the release binary for this version when there
+# is one for this machine and its checksum matches, else builds from source.
+set -euo pipefail
+
+root=$(cd "$(dirname "$0")" && pwd)
+version=$(sed -n 's/^version = "\(.*\)"/\1/p' "$root/Cargo.toml" | head -1)
+base=https://github.com/rajkaria/soroban-backtest/releases/download/v$version
+
+case "$(uname -s)-$(uname -m)" in
+  Darwin-arm64) target=aarch64-apple-darwin ;;
+  Linux-x86_64) target=x86_64-unknown-linux-gnu ;;
+  Linux-aarch64) target=aarch64-unknown-linux-gnu ;;
+  *) target= ;;
+esac
+
+sha256() {
+  if command -v sha256sum >/dev/null; then sha256sum "$1"; else shasum -a 256 "$1"; fi | cut -d' ' -f1
+}
+
+# Prints the path of a checked binary, or fails. Bash ignores `set -e` in here,
+# because the call is a condition, so each step says what to do when it fails.
+release_binary() {
+  [ -n "$target" ] && [ -z "${BACKTEST_FROM_SOURCE:-}" ] || return 1
+  local dir=$root/target/release-binary name=backtest-$version-$target
+  local sums=$dir/$name.sha256 binary=$dir/$name
+  mkdir -p "$dir" || return 1
+  # Some versions of curl report success after a 404 when given --retry, so look
+  # for the file itself.
+  if [ ! -f "$binary" ] || [ ! -f "$sums" ]; then
+    curl -fsSL --retry 2 -o "$sums.part" "$base/$name.sha256" 2>/dev/null || return 1
+    [ -s "$sums.part" ] || return 1
+    echo "downloading $name" >&2
+    curl -fsSL --retry 2 -o "$binary.part" "$base/$name" || return 1
+    [ -s "$binary.part" ] || return 1
+    mv "$sums.part" "$sums" && mv "$binary.part" "$binary" || return 1
+  fi
+  if [ "$(sha256 "$binary")" != "$(cut -d' ' -f1 "$sums")" ]; then
+    echo "the checksum of $name does not match; building from source instead" >&2
+    rm -f "$binary" "$sums"
+    return 1
+  fi
+  chmod +x "$binary" || return 1
+  echo "$binary"
+}
+
+if binary=$(release_binary); then
+  exec "$binary" "$@"
+fi
+command -v cargo >/dev/null || {
+  echo "no release binary for this machine, and Rust is not installed: see https://rustup.rs" >&2
+  exit 127
+}
+[ -x "${CARGO_TARGET_DIR:-$root/target}/release/backtest" ] ||
+  echo "building from source; the first time takes several minutes" >&2
+exec cargo run --quiet --release --locked --manifest-path "$root/Cargo.toml" -p bt-cli --bin backtest -- "$@"

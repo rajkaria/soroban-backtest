@@ -1,0 +1,37 @@
+# Copy to .github/workflows/ in your contract's repository. Every pull request
+# gets a comment showing whose past transactions the new code changes.
+name: Backtest
+
+on: pull_request
+
+permissions:
+  contents: read
+  pull-requests: write
+
+env:
+  CONTRACT_ID: C...            # the deployed contract
+  WASM: target/wasm32v1-none/release/my_contract.wasm
+
+jobs:
+  backtest:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: stellar/stellar-cli@v30.1.0
+      - run: rustup target add wasm32v1-none
+      - run: stellar contract build
+      - uses: actions/checkout@v4
+        with:
+          repository: rajkaria/soroban-backtest
+          path: .backtest
+      # Exit code 1 means some outcome changes, which is for a reviewer to judge.
+      # Use the exit code to fail the job instead if any change should block it.
+      - run: |
+          code=0
+          .backtest/backtest run "$CONTRACT_ID" --new "$WASM" --md > report.md || code=$?
+          [ "$code" -le 1 ]
+      # Pull requests from forks get a read-only token, so they get no comment.
+      - if: github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr comment ${{ github.event.number }} --edit-last --create-if-none --body-file report.md

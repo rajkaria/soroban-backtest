@@ -1,0 +1,2347 @@
+{
+  "schema": 1,
+  "tool_version": "0.1.0",
+  "network": "Public Global Stellar Network ; September 2015",
+  "target": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+  "old_code": "8abc28913035c07411ed5d134e6bfeab4723d97ddd4d1a22a0605d35c94d1a36",
+  "new_code": "d735c3395f59510172cf5cf838823a1389b97cfec6bf24e580e9bd77d2b3e687",
+  "coverage": {
+    "from_ledger": 66109487,
+    "to_ledger": 66230246,
+    "complete": false,
+    "chosen": false,
+    "found_by_events": 11,
+    "found_in_same_ledgers": 24,
+    "left_out": 0
+  },
+  "counts": {
+    "total": 35,
+    "matched": 34,
+    "changed": 0,
+    "rounding": 0,
+    "material": 0,
+    "newly_failing": 1,
+    "newly_passing": 0,
+    "unknown": 0
+  },
+  "totals": [
+    {
+      "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+      "symbol": "BLND",
+      "decimals": 7,
+      "original_outflow": "5476409",
+      "new_outflow": "6701463"
+    },
+    {
+      "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+      "symbol": "USDC",
+      "decimals": 7,
+      "original_outflow": "-34060",
+      "new_outflow": "-42489"
+    }
+  ],
+  "assets": {
+    "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA": {
+      "symbol": "AQUA",
+      "decimals": 7
+    },
+    "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY": {
+      "symbol": "BLND",
+      "decimals": 7
+    },
+    "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM": {
+      "symbol": "CPAL",
+      "decimals": 7
+    },
+    "CETES:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC": {
+      "symbol": "CETES",
+      "decimals": 7
+    },
+    "DAWG:GBVYKIM4QGW7NK3Q5S76GWMZMLAWYB6FB43JQ4J7ZOXHAA3LEZZGYHSD": {
+      "symbol": "DAWG",
+      "decimals": 7
+    },
+    "EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2": {
+      "symbol": "EURC",
+      "decimals": 7
+    },
+    "LIBRE:GAYCCWKECNGDRHYU3UTREBD2XLC3CUQN6FV22TKM4WCQER3IWR7TF5CY": {
+      "symbol": "LIBRE",
+      "decimals": 7
+    },
+    "PYUSD:GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5": {
+      "symbol": "PYUSD",
+      "decimals": 7
+    },
+    "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN": {
+      "symbol": "USDC",
+      "decimals": 7
+    },
+    "USDT0:GATISXX6BZ6NC7IKQBY37CJD4SOZL3CYZJWXEDG6JVIY4WBS6KXJHN6Q": {
+      "symbol": "USDT0",
+      "decimals": 7
+    },
+    "native": {
+      "symbol": null,
+      "decimals": null
+    },
+    "sUSD:GCHW7CWI7GMIYQYFXMFJNJX5645XGWIINIAEQK3SABQO6CAYL5T7JYIH": {
+      "symbol": "sUSD",
+      "decimals": 7
+    }
+  },
+  "transactions": [
+    {
+      "tx": {
+        "ledger": 66120575,
+        "apply_index": 202,
+        "hash": "02821840ddb22c5b6b1ed238a96305f1ba89a822d7531aaf80affa219cfd2c58"
+      },
+      "close_time": 1797894267,
+      "function": "t",
+      "source": "GBXS3MBDETBPINUTGNMTMPRMJFSUNOFFC4CLPD3GUZSHSZEEFZDBPLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [
+        {
+          "address": "CAJAQRYP5NQKLK6DJNTI4AVH3MXL3GYU7LYKT7JWMMRD7PFNF64RV6BM",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "-5237283",
+          "new": "-5237283"
+        },
+        {
+          "address": "CAJAQRYP5NQKLK6DJNTI4AVH3MXL3GYU7LYKT7JWMMRD7PFNF64RV6BM",
+          "asset": "sUSD:GCHW7CWI7GMIYQYFXMFJNJX5645XGWIINIAEQK3SABQO6CAYL5T7JYIH",
+          "original": "5285585",
+          "new": "5285585"
+        },
+        {
+          "address": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "-3858581",
+          "new": "-3858581"
+        },
+        {
+          "address": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "23053",
+          "new": "23053"
+        },
+        {
+          "address": "CCCDU62TWI744KFK6COAW2PARPVPXKKE3DBVBUZCFWZOGGD7HZ5YEY3X",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "-798062283",
+          "new": "-798062283"
+        },
+        {
+          "address": "CCCDU62TWI744KFK6COAW2PARPVPXKKE3DBVBUZCFWZOGGD7HZ5YEY3X",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "5214230",
+          "new": "5214230"
+        },
+        {
+          "address": "CCPN4NNSQKL3LLPTSPTFKYKXR3FBL37AULE6PTZH3QD24MPHXQCN5O3U",
+          "asset": "EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
+          "original": "4909419",
+          "new": "4909419"
+        },
+        {
+          "address": "CCPN4NNSQKL3LLPTSPTFKYKXR3FBL37AULE6PTZH3QD24MPHXQCN5O3U",
+          "asset": "sUSD:GCHW7CWI7GMIYQYFXMFJNJX5645XGWIINIAEQK3SABQO6CAYL5T7JYIH",
+          "original": "-5285585",
+          "new": "-5285585"
+        },
+        {
+          "address": "CDOS7DHTHUNENP6X32SFDN76JAWTU7IFSEDBJEJPDWZ4PQCSTJFUSZ56",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "801920864",
+          "new": "801920864"
+        },
+        {
+          "address": "CDOS7DHTHUNENP6X32SFDN76JAWTU7IFSEDBJEJPDWZ4PQCSTJFUSZ56",
+          "asset": "EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
+          "original": "-4948547",
+          "new": "-4948547"
+        },
+        {
+          "address": "GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK",
+          "asset": "EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
+          "original": "39128",
+          "new": "39128"
+        }
+      ],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [],
+      "original": {
+        "succeeded": true,
+        "return_value": "AAAACgAAAAAAAAAAAAAAAABLgkM=",
+        "failure": null,
+        "events": 23,
+        "writes": 23,
+        "instructions": 24474655,
+        "memory": 5307688
+      },
+      "new": {
+        "succeeded": true,
+        "return_value": "AAAACgAAAAAAAAAAAAAAAABLgkM=",
+        "failure": null,
+        "events": 23,
+        "writes": 23,
+        "instructions": 24504258,
+        "memory": 5308820
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66120575,
+        "apply_index": 207,
+        "hash": "71d3fa761eec973fc593aca54b5c29403b32037ed55fe8d2b1129c66d6f16de2"
+      },
+      "close_time": 1797894267,
+      "function": "t",
+      "source": "GBOX73KVE7UQEWOPERD3VEME3KGT3CEWZL2WLUOI4T3YH6MO5O67PLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [],
+      "original": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1570016,
+        "memory": 1293334
+      },
+      "new": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1570016,
+        "memory": 1293334
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66120575,
+        "apply_index": 212,
+        "hash": "8f1e4fa34d315a7d26f468e891a5327e2aabfa5ec7b238bf324940984f1a8928"
+      },
+      "close_time": 1797894267,
+      "function": "t",
+      "source": "GABL2II7RIL4BKRO7XUGGA2QQYW55O36AL5AFLEA7AG4O66RPCHGPLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [],
+      "original": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1570016,
+        "memory": 1293334
+      },
+      "new": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1570016,
+        "memory": 1293334
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66120582,
+        "apply_index": 332,
+        "hash": "a8d8c50bd0ca7ff699fc3af9b16663dc8f1c97cc25483ca1c262b7124e9e5795"
+      },
+      "close_time": 1797894302,
+      "function": "t",
+      "source": "GCHLYUX3HHGAHFPB6QZEA6IMRXKZ7PRYUGIJPT3MXD4EDQ45GGUGPLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [
+        {
+          "address": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "-70051",
+          "new": "-70051"
+        },
+        {
+          "address": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "455",
+          "new": "455"
+        },
+        {
+          "address": "CC7WJOJ7KZPHVOOKSL23VTZFOSULTPDMHHUNAW2O4TG753LPQZDWZBQL",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "178428145",
+          "new": "178428145"
+        },
+        {
+          "address": "CC7WJOJ7KZPHVOOKSL23VTZFOSULTPDMHHUNAW2O4TG753LPQZDWZBQL",
+          "asset": "LIBRE:GAYCCWKECNGDRHYU3UTREBD2XLC3CUQN6FV22TKM4WCQER3IWR7TF5CY",
+          "original": "-1536494716",
+          "new": "-1536494716"
+        },
+        {
+          "address": "CCCDU62TWI744KFK6COAW2PARPVPXKKE3DBVBUZCFWZOGGD7HZ5YEY3X",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "-178358094",
+          "new": "-178358094"
+        },
+        {
+          "address": "CCCDU62TWI744KFK6COAW2PARPVPXKKE3DBVBUZCFWZOGGD7HZ5YEY3X",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "1161210",
+          "new": "1161210"
+        },
+        {
+          "address": "CDOE5KWIWFP7ITJHHN5LQ6GQZXSQPCBKT3FUJJ7QH3JJIXWS7EAJSMRC",
+          "asset": "LIBRE:GAYCCWKECNGDRHYU3UTREBD2XLC3CUQN6FV22TKM4WCQER3IWR7TF5CY",
+          "original": "1536494716",
+          "new": "1536494716"
+        },
+        {
+          "address": "CDOE5KWIWFP7ITJHHN5LQ6GQZXSQPCBKT3FUJJ7QH3JJIXWS7EAJSMRC",
+          "asset": "USDT0:GATISXX6BZ6NC7IKQBY37CJD4SOZL3CYZJWXEDG6JVIY4WBS6KXJHN6Q",
+          "original": "-1188185",
+          "new": "-1188185"
+        },
+        {
+          "address": "CDQUZBIS7TFV64ZTX22RQV224QPBJZ2BNJB5J67A3KMFY3ONFHVNNS3D",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "-1187454",
+          "new": "-1187454"
+        },
+        {
+          "address": "CDQUZBIS7TFV64ZTX22RQV224QPBJZ2BNJB5J67A3KMFY3ONFHVNNS3D",
+          "asset": "USDT0:GATISXX6BZ6NC7IKQBY37CJD4SOZL3CYZJWXEDG6JVIY4WBS6KXJHN6Q",
+          "original": "1188185",
+          "new": "1188185"
+        },
+        {
+          "address": "GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "25789",
+          "new": "25789"
+        }
+      ],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [
+        "AAAABgAAAAHcTqrIsV/0TSc7erh40M3lB4gqnstEp/A+0pRe0vkAmQAAABAAAAABAAAAAgAAAA8AAAAKVGlja0JpdG1hcAAAAAAABP///+MAAAAB",
+        "AAAABgAAAAHcTqrIsV/0TSc7erh40M3lB4gqnstEp/A+0pRe0vkAmQAAABAAAAABAAAAAgAAAA8AAAAKVGlja0JpdG1hcAAAAAAABP///+QAAAAB"
+      ],
+      "original": {
+        "succeeded": true,
+        "return_value": "AAAACgAAAAAAAAAAAAAAAAASHn4=",
+        "failure": null,
+        "events": 21,
+        "writes": 22,
+        "instructions": 28052504,
+        "memory": 5063444
+      },
+      "new": {
+        "succeeded": true,
+        "return_value": "AAAACgAAAAAAAAAAAAAAAAASHn4=",
+        "failure": null,
+        "events": 21,
+        "writes": 22,
+        "instructions": 28083953,
+        "memory": 5064680
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66120582,
+        "apply_index": 334,
+        "hash": "a6490db702f394341e2a199ca54caa6f55d62559391abc0db92a20b32ac2987a"
+      },
+      "close_time": 1797894302,
+      "function": "t",
+      "source": "GDY7EN76LOCY27F6XH6MD6C3PPJOGSJSIKW7WRC5FFOJ46POR7CBPLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [
+        "AAAABgAAAAHcTqrIsV/0TSc7erh40M3lB4gqnstEp/A+0pRe0vkAmQAAABAAAAABAAAAAgAAAA8AAAAKVGlja0JpdG1hcAAAAAAABP///+MAAAAB",
+        "AAAABgAAAAHcTqrIsV/0TSc7erh40M3lB4gqnstEp/A+0pRe0vkAmQAAABAAAAABAAAAAgAAAA8AAAAKVGlja0JpdG1hcAAAAAAABP///+QAAAAB"
+      ],
+      "original": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1580171,
+        "memory": 1295530
+      },
+      "new": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1580171,
+        "memory": 1295530
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66120582,
+        "apply_index": 344,
+        "hash": "0ed52c158b7878f9c232e8e85c7a1689287fe6b0f30f08462ea1e5874c7d6322"
+      },
+      "close_time": 1797894302,
+      "function": "t",
+      "source": "GBRLA24GBBA5X2LKXV7OHQLPWMOLZYKXB6CTJJWBZRTSIDQOYY73PLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [
+        "AAAABgAAAAHcTqrIsV/0TSc7erh40M3lB4gqnstEp/A+0pRe0vkAmQAAABAAAAABAAAAAgAAAA8AAAAKVGlja0JpdG1hcAAAAAAABP///+MAAAAB",
+        "AAAABgAAAAHcTqrIsV/0TSc7erh40M3lB4gqnstEp/A+0pRe0vkAmQAAABAAAAABAAAAAgAAAA8AAAAKVGlja0JpdG1hcAAAAAAABP///+QAAAAB"
+      ],
+      "original": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1580171,
+        "memory": 1295530
+      },
+      "new": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1580171,
+        "memory": 1295530
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66120586,
+        "apply_index": 159,
+        "hash": "42ad8c0d70ed4fe97ace02b8bb900e866c7db8afcd1e7ee32b9d736fbef6225b"
+      },
+      "close_time": 1797894322,
+      "function": "t",
+      "source": "GBKD6I7V5FEZLNHMAIMZWO5MUIIOORTNGEX2ZC24M3JF5PPWA4SKPLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [
+        {
+          "address": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "-40393",
+          "new": "-40393"
+        },
+        {
+          "address": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "263",
+          "new": "263"
+        },
+        {
+          "address": "CB273SYEYOJ5FLFNQIWDAERIALPBBSMSP23HUTJVXAK6ZNHPKUO2JGJL",
+          "asset": "CETES:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+          "original": "-19761021",
+          "new": "-19761021"
+        },
+        {
+          "address": "CB273SYEYOJ5FLFNQIWDAERIALPBBSMSP23HUTJVXAK6ZNHPKUO2JGJL",
+          "asset": "DAWG:GBVYKIM4QGW7NK3Q5S76GWMZMLAWYB6FB43JQ4J7ZOXHAA3LEZZGYHSD",
+          "original": "728592604",
+          "new": "728592604"
+        },
+        {
+          "address": "CCCDU62TWI744KFK6COAW2PARPVPXKKE3DBVBUZCFWZOGGD7HZ5YEY3X",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "-178569813",
+          "new": "-178569813"
+        },
+        {
+          "address": "CCCDU62TWI744KFK6COAW2PARPVPXKKE3DBVBUZCFWZOGGD7HZ5YEY3X",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "1163665",
+          "new": "1163665"
+        },
+        {
+          "address": "CCJWM4NAP3WGOSX6SHM6GTEUDYWAK7BQQVOQWL36AXGL5XUF3Z2FOJUJ",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "178610206",
+          "new": "178610206"
+        },
+        {
+          "address": "CCJWM4NAP3WGOSX6SHM6GTEUDYWAK7BQQVOQWL36AXGL5XUF3Z2FOJUJ",
+          "asset": "DAWG:GBVYKIM4QGW7NK3Q5S76GWMZMLAWYB6FB43JQ4J7ZOXHAA3LEZZGYHSD",
+          "original": "-728592604",
+          "new": "-728592604"
+        },
+        {
+          "address": "CCKGQSQG5JLZBMYMB4HT6M4H7FUC3NK5C75MIHN6627LRAY5B2SYL2AD",
+          "asset": "CETES:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+          "original": "19761021",
+          "new": "19761021"
+        },
+        {
+          "address": "CCKGQSQG5JLZBMYMB4HT6M4H7FUC3NK5C75MIHN6627LRAY5B2SYL2AD",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "-1187175",
+          "new": "-1187175"
+        },
+        {
+          "address": "GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "23247",
+          "new": "23247"
+        }
+      ],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [],
+      "original": {
+        "succeeded": true,
+        "return_value": "AAAACgAAAAAAAAAAAAAAAAASHWc=",
+        "failure": null,
+        "events": 22,
+        "writes": 22,
+        "instructions": 15624662,
+        "memory": 4564916
+      },
+      "new": {
+        "succeeded": true,
+        "return_value": "AAAACgAAAAAAAAAAAAAAAAASHWc=",
+        "failure": null,
+        "events": 22,
+        "writes": 22,
+        "instructions": 15664755,
+        "memory": 4566152
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66120586,
+        "apply_index": 246,
+        "hash": "1cc675b8116221904e0bd394785bf96d34f0951ec6462eaef1923801569cf52b"
+      },
+      "close_time": 1797894322,
+      "function": "t",
+      "source": "GAWGATVFHBXHGNMV4NEDCE7QHD6OOGYW7SORVYDA5WYPNEWG4KJJPLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [],
+      "original": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1574103,
+        "memory": 1293284
+      },
+      "new": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1574103,
+        "memory": 1293284
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66120586,
+        "apply_index": 292,
+        "hash": "92f3ad1cdfe5322417803b59285967936d38b92762d00bd957218ea66f606bc0"
+      },
+      "close_time": 1797894322,
+      "function": "t",
+      "source": "GDMZ2KWOHPRI6J6XU3OT3IRKFU3MLKNKZZVQNPUAE3WDQ4P5FKSLPLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [],
+      "original": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1574103,
+        "memory": 1293284
+      },
+      "new": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1574103,
+        "memory": 1293284
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66132663,
+        "apply_index": 157,
+        "hash": "bd9b454f483d17fd7368da20b0544e1e5148dd6399ac9e38926dd7b7f7731f0f"
+      },
+      "close_time": 1797954715,
+      "function": "withdraw",
+      "source": "GDUOWL73D25L27QQHT724UESPBLS5TKX37WSRT6BMFYW2K7IK55BHZ33",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [
+        {
+          "address": "CAQQR5SWBXKIGZKPBZDH3KM5GQ5GUTPKB7JAFCINLZBC5WXPJKRG3IM7",
+          "asset": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+          "original": "-946663533263",
+          "new": "-946663533263"
+        },
+        {
+          "address": "GDUOWL73D25L27QQHT724UESPBLS5TKX37WSRT6BMFYW2K7IK55BHZ33",
+          "asset": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+          "original": "946663533263",
+          "new": "946663533263"
+        }
+      ],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [
+        "AAAABgAAAAESnMjMYzbx/bvcwPOYNDTDzbhf2eqFaXo3gtMY2HSlgAAAABAAAAABAAAAAgAAAA8AAAAJUG9zaXRpb25zAAAAAAAAEgAAAAEhCPZWDdSDZU8ORn2pnTQ6ak3qD9ICiQ1eQi7a70qibQAAAAE="
+      ],
+      "original": {
+        "succeeded": true,
+        "return_value": "AAAACgAAAAAAAAAAAAAA3GmLKs8=",
+        "failure": null,
+        "events": 2,
+        "writes": 4,
+        "instructions": 2569029,
+        "memory": 2698122
+      },
+      "new": {
+        "succeeded": true,
+        "return_value": "AAAACgAAAAAAAAAAAAAA3GmLKs8=",
+        "failure": null,
+        "events": 2,
+        "writes": 4,
+        "instructions": 2581713,
+        "memory": 2699056
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66159271,
+        "apply_index": 195,
+        "hash": "27b1e4daf9a3460c4d6cabd2601895bfbd35257f747e3dda81a514172bf766a2"
+      },
+      "close_time": 1798087775,
+      "function": "withdraw",
+      "source": "GC3ISVU5FSWWKB676TVQNMYWSVV7MBWMHWBPJGSMZC544QPFPYDGOBKB",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [
+        {
+          "address": "CAQQR5SWBXKIGZKPBZDH3KM5GQ5GUTPKB7JAFCINLZBC5WXPJKRG3IM7",
+          "asset": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+          "original": "-976907460264346",
+          "new": "-976907460264346"
+        },
+        {
+          "address": "GC3ISVU5FSWWKB676TVQNMYWSVV7MBWMHWBPJGSMZC544QPFPYDGOBKB",
+          "asset": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+          "original": "976907460264346",
+          "new": "976907460264346"
+        }
+      ],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [
+        "AAAABgAAAAESnMjMYzbx/bvcwPOYNDTDzbhf2eqFaXo3gtMY2HSlgAAAABAAAAABAAAAAgAAAA8AAAAJUG9zaXRpb25zAAAAAAAAEgAAAAEhCPZWDdSDZU8ORn2pnTQ6ak3qD9ICiQ1eQi7a70qibQAAAAE="
+      ],
+      "original": {
+        "succeeded": true,
+        "return_value": "AAAACgAAAAAAAAAAAAN4ff4lwZo=",
+        "failure": null,
+        "events": 2,
+        "writes": 4,
+        "instructions": 2570557,
+        "memory": 2698122
+      },
+      "new": {
+        "succeeded": true,
+        "return_value": "AAAACgAAAAAAAAAAAAN4ff4lwZo=",
+        "failure": null,
+        "events": 2,
+        "writes": 4,
+        "instructions": 2583241,
+        "memory": 2699056
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66175809,
+        "apply_index": 108,
+        "hash": "be75d25088d17cf54edae7ac3ad0408ab7e626c1d2d22f2a6b2ed2115d75058f"
+      },
+      "close_time": 1798170480,
+      "function": "execute_strategy",
+      "source": "GD6KB4YPGKONGKSPRVEOUDLSCIAD42XHCB4QWLR5AGNF2ET5T2OUZZQT",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [
+        {
+          "address": "CAB6MICC2WKRT372U3FRPKGGVB5R3FDJSMWSLPF2UJNJPYMBZ76RQVYE",
+          "asset": "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA",
+          "original": "8842306617229",
+          "new": "8842306617229"
+        },
+        {
+          "address": "CAB6MICC2WKRT372U3FRPKGGVB5R3FDJSMWSLPF2UJNJPYMBZ76RQVYE",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "-230582231833",
+          "new": "-230582231833"
+        },
+        {
+          "address": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "-3917568",
+          "new": "-3917568"
+        },
+        {
+          "address": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "27859",
+          "new": "27859"
+        },
+        {
+          "address": "CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQCVQO4GNBDTVE6XZQQMW4UMIHE",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "-1428594057794",
+          "new": "-1428594057794"
+        },
+        {
+          "address": "CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQCVQO4GNBDTVE6XZQQMW4UMIHE",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "10774984704",
+          "new": "10774984704"
+        },
+        {
+          "address": "CB37QM6EHVBDDNK7MAVQESV7WPLKV6G36TR7MHAOYWPZXLPQUWSDOK4E",
+          "asset": "EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
+          "original": "-21317303",
+          "new": "-21317303"
+        },
+        {
+          "address": "CB37QM6EHVBDDNK7MAVQESV7WPLKV6G36TR7MHAOYWPZXLPQUWSDOK4E",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "22813117",
+          "new": "22813117"
+        },
+        {
+          "address": "CB3ZWHICKIYJOSQ7W2GFN2U2CVSGTFBQ6GCDVGQ354BQYJCKX6L22CNH",
+          "asset": "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA",
+          "original": "-2083876934014",
+          "new": "-2083876934014"
+        },
+        {
+          "address": "CB3ZWHICKIYJOSQ7W2GFN2U2CVSGTFBQ6GCDVGQ354BQYJCKX6L22CNH",
+          "asset": "PYUSD:GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5",
+          "original": "408866879",
+          "new": "408866879"
+        },
+        {
+          "address": "CBV6LZABOAJRXHLIEKILTWBPC2AXLYVR4CGGPKZQ3PWJ5QFTPIWSWGWQ",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "1326406935",
+          "new": "1326406935"
+        },
+        {
+          "address": "CBV6LZABOAJRXHLIEKILTWBPC2AXLYVR4CGGPKZQ3PWJ5QFTPIWSWGWQ",
+          "asset": "sUSD:GCHW7CWI7GMIYQYFXMFJNJX5645XGWIINIAEQK3SABQO6CAYL5T7JYIH",
+          "original": "-1335795517",
+          "new": "-1335795517"
+        },
+        {
+          "address": "CC22BLZAFTS7M6Z25HOMKDLV65PBP5CIHFER2OTZB5IRNL3YBWDXKDFF",
+          "asset": "PYUSD:GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5",
+          "original": "-408866879",
+          "new": "-408866879"
+        },
+        {
+          "address": "CC22BLZAFTS7M6Z25HOMKDLV65PBP5CIHFER2OTZB5IRNL3YBWDXKDFF",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "408913267",
+          "new": "408913267"
+        },
+        {
+          "address": "CCCDU62TWI744KFK6COAW2PARPVPXKKE3DBVBUZCFWZOGGD7HZ5YEY3X",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "-467794857724",
+          "new": "-467794857724"
+        },
+        {
+          "address": "CCCDU62TWI744KFK6COAW2PARPVPXKKE3DBVBUZCFWZOGGD7HZ5YEY3X",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "3516603306",
+          "new": "3516603306"
+        },
+        {
+          "address": "CD74JDJIRBMCKPI5LV5C4A7L4NIPCLJ3VOVYILFFXF3TSTALPOLY7CHC",
+          "asset": "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA",
+          "original": "-6758429683215",
+          "new": "-6758429683215"
+        },
+        {
+          "address": "CD74JDJIRBMCKPI5LV5C4A7L4NIPCLJ3VOVYILFFXF3TSTALPOLY7CHC",
+          "asset": "sUSD:GCHW7CWI7GMIYQYFXMFJNJX5645XGWIINIAEQK3SABQO6CAYL5T7JYIH",
+          "original": "1335795517",
+          "new": "1335795517"
+        },
+        {
+          "address": "CDOS7DHTHUNENP6X32SFDN76JAWTU7IFSEDBJEJPDWZ4PQCSTJFUSZ56",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "-3024935081",
+          "new": "-3024935081"
+        },
+        {
+          "address": "CDOS7DHTHUNENP6X32SFDN76JAWTU7IFSEDBJEJPDWZ4PQCSTJFUSZ56",
+          "asset": "EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
+          "original": "21317303",
+          "new": "21317303"
+        },
+        {
+          "address": "GD6KB4YPGKONGKSPRVEOUDLSCIAD42XHCB4QWLR5AGNF2ET5T2OUZZQT",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "2130000000000",
+          "new": "2130000000000"
+        },
+        {
+          "address": "GD6KB4YPGKONGKSPRVEOUDLSCIAD42XHCB4QWLR5AGNF2ET5T2OUZZQT",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "-16049749188",
+          "new": "-16049749188"
+        }
+      ],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [],
+      "original": {
+        "succeeded": true,
+        "return_value": "AAAACgAAAAAAAAAAAAAB7+3ktAA=",
+        "failure": null,
+        "events": 50,
+        "writes": 45,
+        "instructions": 125257573,
+        "memory": 16526372
+      },
+      "new": {
+        "succeeded": true,
+        "return_value": "AAAACgAAAAAAAAAAAAAB7+3ktAA=",
+        "failure": null,
+        "events": 50,
+        "writes": 45,
+        "instructions": 125329085,
+        "memory": 16489694
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66186430,
+        "apply_index": 714,
+        "hash": "bd0406a3af352079ed4b86975c8982f40a538399f081e8d64c2a3da3592c1ee9"
+      },
+      "close_time": 1798223594,
+      "function": "t",
+      "source": "GA37L3P4PUKTRLIHZI4G25MVJZAJJXJW6B5JOARVDWTYLJJB6NFIPLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [
+        {
+          "address": "CAB6MICC2WKRT372U3FRPKGGVB5R3FDJSMWSLPF2UJNJPYMBZ76RQVYE",
+          "asset": "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA",
+          "original": "2715861487706",
+          "new": "2715861487706"
+        },
+        {
+          "address": "CAB6MICC2WKRT372U3FRPKGGVB5R3FDJSMWSLPF2UJNJPYMBZ76RQVYE",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "-74037966444",
+          "new": "-74037966444"
+        },
+        {
+          "address": "CADFWSBBD6VMCL45DEPZ37X3JNXOZXIWEVJJTHMQH3UEB3JSQVJSPG2I",
+          "asset": "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA",
+          "original": "-311457352",
+          "new": "-311457352"
+        },
+        {
+          "address": "CADFWSBBD6VMCL45DEPZ37X3JNXOZXIWEVJJTHMQH3UEB3JSQVJSPG2I",
+          "asset": "PYUSD:GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5",
+          "original": "60428",
+          "new": "60428"
+        },
+        {
+          "address": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "1495566",
+          "new": "1495566"
+        },
+        {
+          "address": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "-11147",
+          "new": "-11147"
+        },
+        {
+          "address": "CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQCVQO4GNBDTVE6XZQQMW4UMIHE",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "74025735590",
+          "new": "74025735590"
+        },
+        {
+          "address": "CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQCVQO4GNBDTVE6XZQQMW4UMIHE",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "-532941364",
+          "new": "-532941364"
+        },
+        {
+          "address": "CB3ZWHICKIYJOSQ7W2GFN2U2CVSGTFBQ6GCDVGQ354BQYJCKX6L22CNH",
+          "asset": "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA",
+          "original": "-2715550030354",
+          "new": "-2715550030354"
+        },
+        {
+          "address": "CB3ZWHICKIYJOSQ7W2GFN2U2CVSGTFBQ6GCDVGQ354BQYJCKX6L22CNH",
+          "asset": "PYUSD:GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5",
+          "original": "526312132",
+          "new": "526312132"
+        },
+        {
+          "address": "CC22BLZAFTS7M6Z25HOMKDLV65PBP5CIHFER2OTZB5IRNL3YBWDXKDFF",
+          "asset": "PYUSD:GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5",
+          "original": "-443249517",
+          "new": "-443249517"
+        },
+        {
+          "address": "CC22BLZAFTS7M6Z25HOMKDLV65PBP5CIHFER2OTZB5IRNL3YBWDXKDFF",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "443286213",
+          "new": "443286213"
+        },
+        {
+          "address": "CCNDNFA7LEVUJRYWTSWVAA2ESZAKFO6MYOPI6E5AZT3V2UBP2MNV7QFZ",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "10735288",
+          "new": "10735288"
+        },
+        {
+          "address": "CCNDNFA7LEVUJRYWTSWVAA2ESZAKFO6MYOPI6E5AZT3V2UBP2MNV7QFZ",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "-78367",
+          "new": "-78367"
+        },
+        {
+          "address": "CDQUZBIS7TFV64ZTX22RQV224QPBJZ2BNJB5J67A3KMFY3ONFHVNNS3D",
+          "asset": "PYUSD:GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5",
+          "original": "-83123043",
+          "new": "-83123043"
+        },
+        {
+          "address": "CDQUZBIS7TFV64ZTX22RQV224QPBJZ2BNJB5J67A3KMFY3ONFHVNNS3D",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "83124580",
+          "new": "83124580"
+        },
+        {
+          "address": "GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "6620085",
+          "new": "6620085"
+        }
+      ],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [],
+      "original": {
+        "succeeded": true,
+        "return_value": "AAAACgAAAAAAAAAAAAAAAB/FZ94=",
+        "failure": null,
+        "events": 34,
+        "writes": 36,
+        "instructions": 48185228,
+        "memory": 7726644
+      },
+      "new": {
+        "succeeded": true,
+        "return_value": "AAAACgAAAAAAAAAAAAAAAB/FZ94=",
+        "failure": null,
+        "events": 34,
+        "writes": 36,
+        "instructions": 48176343,
+        "memory": 7726497
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66186430,
+        "apply_index": 718,
+        "hash": "651013304e8e615a52529831b6acf882150d383b2a00ed61f5ca649043d41dbb"
+      },
+      "close_time": 1798223594,
+      "function": "t",
+      "source": "GD62N46HC3272OCG7UVLVXAXSPH3WJ2CFMZSKOJ5LEY24IP6QOL2PLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [],
+      "original": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1654653,
+        "memory": 1314040
+      },
+      "new": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1654653,
+        "memory": 1314040
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66186430,
+        "apply_index": 721,
+        "hash": "26c860a82aadf8a135752176fde9b237f90666204529db610a1fb691e0b94fbe"
+      },
+      "close_time": 1798223594,
+      "function": "t",
+      "source": "GBU52RFR4PSVWH6PYILMOSSFVCT2UYLNQOWLHNQZSTSDMAPIVFD7PLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [],
+      "original": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1654653,
+        "memory": 1314040
+      },
+      "new": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1654653,
+        "memory": 1314040
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66186430,
+        "apply_index": 726,
+        "hash": "664f2d3b5e725c7f0520adfeade5832a8be0a476832219ea9e29782b5ccdef1f"
+      },
+      "close_time": 1798223594,
+      "function": "t",
+      "source": "GCQB25QSYPII764CXEUTLSXW6SUO2BNWOKAC6D4GDTKJ2TMFDYYGPLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [],
+      "original": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1654653,
+        "memory": 1314040
+      },
+      "new": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1654653,
+        "memory": 1314040
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66186430,
+        "apply_index": 731,
+        "hash": "b3f11843ff58303e3e0e4284543c923ebab92ca6f7808507519ac9d4030170df"
+      },
+      "close_time": 1798223594,
+      "function": "t",
+      "source": "GABN3OUA4RJ25XZKMUJLILZB6SSL42GA727KR5BFNOUIT67QCQZ6PLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [],
+      "original": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1654653,
+        "memory": 1314040
+      },
+      "new": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1654653,
+        "memory": 1314040
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66186430,
+        "apply_index": 732,
+        "hash": "2cade987a109fc35a609d3dde47739b3a8ebbfabd3e692d53d4802880764591d"
+      },
+      "close_time": 1798223594,
+      "function": "t",
+      "source": "GCSGS5XYZOAGMM3MHW5Y6EGA4STZF63UXY6VA26WLLFS5BNXFM34PLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [],
+      "original": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1654653,
+        "memory": 1314040
+      },
+      "new": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1654653,
+        "memory": 1314040
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66186608,
+        "apply_index": 654,
+        "hash": "62b3ce54921dcdf159a4a23e9b3609e5ff9a2e4b894329a3a5a51fbc33fae56b"
+      },
+      "close_time": 1798224484,
+      "function": "t",
+      "source": "GB4NRPUUSRJ5KIDQ5AW7JP5ZK5JJZM64FYLVWGXJKEBLN6HXBGHTPLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [
+        {
+          "address": "CAB6MICC2WKRT372U3FRPKGGVB5R3FDJSMWSLPF2UJNJPYMBZ76RQVYE",
+          "asset": "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA",
+          "original": "2487809957227",
+          "new": "2487809957227"
+        },
+        {
+          "address": "CAB6MICC2WKRT372U3FRPKGGVB5R3FDJSMWSLPF2UJNJPYMBZ76RQVYE",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "-68993729363",
+          "new": "-68993729363"
+        },
+        {
+          "address": "CAJAQRYP5NQKLK6DJNTI4AVH3MXL3GYU7LYKT7JWMMRD7PFNF64RV6BM",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "205396009",
+          "new": "205396009"
+        },
+        {
+          "address": "CAJAQRYP5NQKLK6DJNTI4AVH3MXL3GYU7LYKT7JWMMRD7PFNF64RV6BM",
+          "asset": "sUSD:GCHW7CWI7GMIYQYFXMFJNJX5645XGWIINIAEQK3SABQO6CAYL5T7JYIH",
+          "original": "-207104730",
+          "new": "-207104730"
+        },
+        {
+          "address": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "441559",
+          "new": "441559"
+        },
+        {
+          "address": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "-3152",
+          "new": "-3152"
+        },
+        {
+          "address": "CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQCVQO4GNBDTVE6XZQQMW4UMIHE",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "68986278086",
+          "new": "68986278086"
+        },
+        {
+          "address": "CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQCVQO4GNBDTVE6XZQQMW4UMIHE",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "-487824045",
+          "new": "-487824045"
+        },
+        {
+          "address": "CBV6LZABOAJRXHLIEKILTWBPC2AXLYVR4CGGPKZQ3PWJ5QFTPIWSWGWQ",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "194737266",
+          "new": "194737266"
+        },
+        {
+          "address": "CBV6LZABOAJRXHLIEKILTWBPC2AXLYVR4CGGPKZQ3PWJ5QFTPIWSWGWQ",
+          "asset": "sUSD:GCHW7CWI7GMIYQYFXMFJNJX5645XGWIINIAEQK3SABQO6CAYL5T7JYIH",
+          "original": "-196184724",
+          "new": "-196184724"
+        },
+        {
+          "address": "CCNDNFA7LEVUJRYWTSWVAA2ESZAKFO6MYOPI6E5AZT3V2UBP2MNV7QFZ",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "7009718",
+          "new": "7009718"
+        },
+        {
+          "address": "CCNDNFA7LEVUJRYWTSWVAA2ESZAKFO6MYOPI6E5AZT3V2UBP2MNV7QFZ",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "-49997",
+          "new": "-49997"
+        },
+        {
+          "address": "CD74JDJIRBMCKPI5LV5C4A7L4NIPCLJ3VOVYILFFXF3TSTALPOLY7CHC",
+          "asset": "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA",
+          "original": "-2487809957227",
+          "new": "-2487809957227"
+        },
+        {
+          "address": "CD74JDJIRBMCKPI5LV5C4A7L4NIPCLJ3VOVYILFFXF3TSTALPOLY7CHC",
+          "asset": "sUSD:GCHW7CWI7GMIYQYFXMFJNJX5645XGWIINIAEQK3SABQO6CAYL5T7JYIH",
+          "original": "486285030",
+          "new": "486285030"
+        },
+        {
+          "address": "CDD3OQDUVL3ITL4ZJF27WVSO65PFEQQ5AOHEUPUHC7YNL7VUYM4QRLZ5",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "82377959",
+          "new": "82377959"
+        },
+        {
+          "address": "CDD3OQDUVL3ITL4ZJF27WVSO65PFEQQ5AOHEUPUHC7YNL7VUYM4QRLZ5",
+          "asset": "sUSD:GCHW7CWI7GMIYQYFXMFJNJX5645XGWIINIAEQK3SABQO6CAYL5T7JYIH",
+          "original": "-82995576",
+          "new": "-82995576"
+        },
+        {
+          "address": "GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "5365960",
+          "new": "5365960"
+        }
+      ],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [],
+      "original": {
+        "succeeded": true,
+        "return_value": "AAAACgAAAAAAAAAAAAAAAB0Uako=",
+        "failure": null,
+        "events": 36,
+        "writes": 35,
+        "instructions": 47447783,
+        "memory": 7890760
+      },
+      "new": {
+        "succeeded": true,
+        "return_value": "AAAACgAAAAAAAAAAAAAAAB0Uako=",
+        "failure": null,
+        "events": 36,
+        "writes": 35,
+        "instructions": 47462840,
+        "memory": 7890613
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66186608,
+        "apply_index": 657,
+        "hash": "29e8e3deb635234aca573ecb0997fa203eb6279008ce0a2f280d486a2c61eefd"
+      },
+      "close_time": 1798224484,
+      "function": "t",
+      "source": "GCGG26625Y4YW2YI6T6ZWDZIQIB26SC25S7B5CZT3P2PZFWPS6KLPLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [],
+      "original": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1644498,
+        "memory": 1311844
+      },
+      "new": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1644498,
+        "memory": 1311844
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66186608,
+        "apply_index": 658,
+        "hash": "a498cfc509127045800984d6f29e0196683c077b7f90764bc4a0eacca40efb12"
+      },
+      "close_time": 1798224484,
+      "function": "t",
+      "source": "GBMQB7GB5JAR4J7Q2HF3HZIXHRFUZYZIF7HT2ERKLQIL5TIWIVJ3PLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [],
+      "original": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1644498,
+        "memory": 1311844
+      },
+      "new": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1644498,
+        "memory": 1311844
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66186608,
+        "apply_index": 662,
+        "hash": "fd20227dfdd46abdfb0aa3312bb32b95285bd02cce0e29cd51aea535a5b63634"
+      },
+      "close_time": 1798224484,
+      "function": "t",
+      "source": "GCSDLXKG3HJPSHLWCJ6TJFNP6FO43DRQ24JYMRZU2FYBPNPO6K7CPLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [],
+      "original": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1644498,
+        "memory": 1311844
+      },
+      "new": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1644498,
+        "memory": 1311844
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66186609,
+        "apply_index": 549,
+        "hash": "691ba76ebdcbf9a55e63f0c555a32aecdaafd9da99d349c553df1daa0b013d2d"
+      },
+      "close_time": 1798224489,
+      "function": "f",
+      "source": "GD4AFCDT7OEA44GFOSTOEC46C7P4RBXZN53FF6RNV7XIOCIGTV6UPLAX",
+      "verdict": {
+        "kind": "newly_failing"
+      },
+      "magnitude": null,
+      "accounts": [
+        {
+          "address": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "1225054",
+          "new": "0"
+        },
+        {
+          "address": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "-8429",
+          "new": "0"
+        },
+        {
+          "address": "CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQCVQO4GNBDTVE6XZQQMW4UMIHE",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "74696329040",
+          "new": "0"
+        },
+        {
+          "address": "CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQCVQO4GNBDTVE6XZQQMW4UMIHE",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "-526813091",
+          "new": "0"
+        },
+        {
+          "address": "CBAKAZUEJBAFA2DCGBRS2WKJT3FNIMJBHTFL76AY7XMAVEINQNNIQWAO",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "1",
+          "new": "0"
+        },
+        {
+          "address": "CCCDU62TWI744KFK6COAW2PARPVPXKKE3DBVBUZCFWZOGGD7HZ5YEY3X",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "-74698898652",
+          "new": "0"
+        },
+        {
+          "address": "CCCDU62TWI744KFK6COAW2PARPVPXKKE3DBVBUZCFWZOGGD7HZ5YEY3X",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "523655314",
+          "new": "0"
+        },
+        {
+          "address": "CCNDNFA7LEVUJRYWTSWVAA2ESZAKFO6MYOPI6E5AZT3V2UBP2MNV7QFZ",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "1344558",
+          "new": "0"
+        },
+        {
+          "address": "CCNDNFA7LEVUJRYWTSWVAA2ESZAKFO6MYOPI6E5AZT3V2UBP2MNV7QFZ",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "-9486",
+          "new": "0"
+        },
+        {
+          "address": "GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "3175691",
+          "new": "0"
+        },
+        {
+          "address": "GD4AFCDT7OEA44GFOSTOEC46C7P4RBXZN53FF6RNV7XIOCIGTV6UPLAX",
+          "asset": "native",
+          "original": "0",
+          "new": "0"
+        }
+      ],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [
+        "AAAABgAAAAFAoGaESEBQaGIwYy1ZSZ7K1DEhPMq/+Bj92AqRDYNaiAAAABAAAAABAAAAAgAAAA8AAAAHQXVjdGlvbgAAAAARAAAAAQAAAAIAAAAPAAAACWF1Y3RfdHlwZQAAAAAAAAMAAAAAAAAADwAAAAR1c2VyAAAAEgAAAAF6LZVm1ZPdueNDkneWt3ladBMY1RbScypCOKM3sZU5LgAAAAA=",
+        "AAAABgAAAAH6P+j8CY/aNvRzzCmrlldckqUK7SCycXtKwPjSGHAE0gAAABAAAAABAAAAAQAAAA8AAAABQwAAAAAAAAA="
+      ],
+      "original": {
+        "succeeded": true,
+        "return_value": "AAAAAQ==",
+        "failure": null,
+        "events": 36,
+        "writes": 27,
+        "instructions": 25274438,
+        "memory": 7589841
+      },
+      "new": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "trap",
+          "message": "trying to invoke non-existent contract function: gulp"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 6500698,
+        "memory": 5385121
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66186609,
+        "apply_index": 551,
+        "hash": "235c4bb18b8f77a9fc3efd456e34824343db23e9606ab24318872597dd5d81bb"
+      },
+      "close_time": 1798224489,
+      "function": "f",
+      "source": "GB33XCL25AWZA7AYEMQKJRBIQ5FYHPA7TXQUOHMRBKVTMB5DLJE4PLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [
+        "AAAABgAAAAFAoGaESEBQaGIwYy1ZSZ7K1DEhPMq/+Bj92AqRDYNaiAAAABAAAAABAAAAAgAAAA8AAAAHQXVjdGlvbgAAAAARAAAAAQAAAAIAAAAPAAAACWF1Y3RfdHlwZQAAAAAAAAMAAAAAAAAADwAAAAR1c2VyAAAAEgAAAAF6LZVm1ZPdueNDkneWt3ladBMY1RbScypCOKM3sZU5LgAAAAA=",
+        "AAAABgAAAAH6P+j8CY/aNvRzzCmrlldckqUK7SCycXtKwPjSGHAE0gAAABAAAAABAAAAAQAAAA8AAAABQwAAAAAAAAA="
+      ],
+      "original": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1670259,
+        "memory": 1332967
+      },
+      "new": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1670259,
+        "memory": 1332967
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66186609,
+        "apply_index": 554,
+        "hash": "3db4843a621d3a7fc7705f7e013c8bf5fa6bf95989c371ce8f598911cd942bd1"
+      },
+      "close_time": 1798224489,
+      "function": "f",
+      "source": "GCDH6KNWYPYUFKHJUCVSHLKKKMHMY4F4AFJFMW673VVSGMCOKZYJPLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [
+        "AAAABgAAAAFAoGaESEBQaGIwYy1ZSZ7K1DEhPMq/+Bj92AqRDYNaiAAAABAAAAABAAAAAgAAAA8AAAAHQXVjdGlvbgAAAAARAAAAAQAAAAIAAAAPAAAACWF1Y3RfdHlwZQAAAAAAAAMAAAAAAAAADwAAAAR1c2VyAAAAEgAAAAF6LZVm1ZPdueNDkneWt3ladBMY1RbScypCOKM3sZU5LgAAAAA=",
+        "AAAABgAAAAH6P+j8CY/aNvRzzCmrlldckqUK7SCycXtKwPjSGHAE0gAAABAAAAABAAAAAQAAAA8AAAABQwAAAAAAAAA="
+      ],
+      "original": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1670259,
+        "memory": 1332967
+      },
+      "new": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1670259,
+        "memory": 1332967
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66186609,
+        "apply_index": 561,
+        "hash": "0b0edc2ee48d21fd78291e864d1d93ff2b02f2842dcb72bb778f99ee0cc403ed"
+      },
+      "close_time": 1798224489,
+      "function": "f",
+      "source": "GC4KPFST5J3P2UQ7YPTUVMLGIFZDTNYVVGVWU4SMSJ5UHUWHACHJPLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [
+        "AAAABgAAAAFAoGaESEBQaGIwYy1ZSZ7K1DEhPMq/+Bj92AqRDYNaiAAAABAAAAABAAAAAgAAAA8AAAAHQXVjdGlvbgAAAAARAAAAAQAAAAIAAAAPAAAACWF1Y3RfdHlwZQAAAAAAAAMAAAAAAAAADwAAAAR1c2VyAAAAEgAAAAF6LZVm1ZPdueNDkneWt3ladBMY1RbScypCOKM3sZU5LgAAAAA=",
+        "AAAABgAAAAH6P+j8CY/aNvRzzCmrlldckqUK7SCycXtKwPjSGHAE0gAAABAAAAABAAAAAQAAAA8AAAABQwAAAAAAAAA="
+      ],
+      "original": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1670259,
+        "memory": 1332967
+      },
+      "new": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1670259,
+        "memory": 1332967
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66186609,
+        "apply_index": 565,
+        "hash": "df21467aaa1531eceac5c3976187a350f090f9a8832c4261872f86fd18cb9aea"
+      },
+      "close_time": 1798224489,
+      "function": "f",
+      "source": "GAKV2CYB7GMNK3B5WCZ2YYN5DQNJ3Q2LB4C2LLH4DKXQO7YGJIFRPLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [
+        "AAAABgAAAAFAoGaESEBQaGIwYy1ZSZ7K1DEhPMq/+Bj92AqRDYNaiAAAABAAAAABAAAAAgAAAA8AAAAHQXVjdGlvbgAAAAARAAAAAQAAAAIAAAAPAAAACWF1Y3RfdHlwZQAAAAAAAAMAAAAAAAAADwAAAAR1c2VyAAAAEgAAAAF6LZVm1ZPdueNDkneWt3ladBMY1RbScypCOKM3sZU5LgAAAAA=",
+        "AAAABgAAAAH6P+j8CY/aNvRzzCmrlldckqUK7SCycXtKwPjSGHAE0gAAABAAAAABAAAAAQAAAA8AAAABQwAAAAAAAAA="
+      ],
+      "original": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1670259,
+        "memory": 1332967
+      },
+      "new": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1670259,
+        "memory": 1332967
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66186609,
+        "apply_index": 571,
+        "hash": "061e626c2c25266f5fb7ad60dc11d0e830394bc5cce56b0853a9ffd43312886b"
+      },
+      "close_time": 1798224489,
+      "function": "f",
+      "source": "GB25SFFII7FJYFGTFAEXFKEWQH7DAW3IX3J5N7SR6ITK6FWXRN34PLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [
+        "AAAABgAAAAFAoGaESEBQaGIwYy1ZSZ7K1DEhPMq/+Bj92AqRDYNaiAAAABAAAAABAAAAAgAAAA8AAAAHQXVjdGlvbgAAAAARAAAAAQAAAAIAAAAPAAAACWF1Y3RfdHlwZQAAAAAAAAMAAAAAAAAADwAAAAR1c2VyAAAAEgAAAAF6LZVm1ZPdueNDkneWt3ladBMY1RbScypCOKM3sZU5LgAAAAA=",
+        "AAAABgAAAAH6P+j8CY/aNvRzzCmrlldckqUK7SCycXtKwPjSGHAE0gAAABAAAAABAAAAAQAAAA8AAAABQwAAAAAAAAA="
+      ],
+      "original": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1670259,
+        "memory": 1332967
+      },
+      "new": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1670259,
+        "memory": 1332967
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66186635,
+        "apply_index": 648,
+        "hash": "c2e129a773bc823e86143e439a53bbd363f022edace9b7f6632b798af5d7da18"
+      },
+      "close_time": 1798224619,
+      "function": "t",
+      "source": "GB4NRPUUSRJ5KIDQ5AW7JP5ZK5JJZM64FYLVWGXJKEBLN6HXBGHTPLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [
+        {
+          "address": "CAJAQRYP5NQKLK6DJNTI4AVH3MXL3GYU7LYKT7JWMMRD7PFNF64RV6BM",
+          "asset": "EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
+          "original": "3909840",
+          "new": "3909840"
+        },
+        {
+          "address": "CAJAQRYP5NQKLK6DJNTI4AVH3MXL3GYU7LYKT7JWMMRD7PFNF64RV6BM",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "-4165097",
+          "new": "-4165097"
+        },
+        {
+          "address": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "-870167",
+          "new": "-870167"
+        },
+        {
+          "address": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "5978",
+          "new": "5978"
+        },
+        {
+          "address": "CCCDU62TWI744KFK6COAW2PARPVPXKKE3DBVBUZCFWZOGGD7HZ5YEY3X",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "-590110615",
+          "new": "-590110615"
+        },
+        {
+          "address": "CCCDU62TWI744KFK6COAW2PARPVPXKKE3DBVBUZCFWZOGGD7HZ5YEY3X",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "4133651",
+          "new": "4133651"
+        },
+        {
+          "address": "CDOS7DHTHUNENP6X32SFDN76JAWTU7IFSEDBJEJPDWZ4PQCSTJFUSZ56",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "590980782",
+          "new": "590980782"
+        },
+        {
+          "address": "CDOS7DHTHUNENP6X32SFDN76JAWTU7IFSEDBJEJPDWZ4PQCSTJFUSZ56",
+          "asset": "EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
+          "original": "-3909840",
+          "new": "-3909840"
+        },
+        {
+          "address": "GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "25468",
+          "new": "25468"
+        }
+      ],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [],
+      "original": {
+        "succeeded": true,
+        "return_value": "AAAACgAAAAAAAAAAAAAAAAA/jek=",
+        "failure": null,
+        "events": 18,
+        "writes": 18,
+        "instructions": 14520936,
+        "memory": 4167342
+      },
+      "new": {
+        "succeeded": true,
+        "return_value": "AAAACgAAAAAAAAAAAAAAAAA/jek=",
+        "failure": null,
+        "events": 18,
+        "writes": 18,
+        "instructions": 14552697,
+        "memory": 4168578
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66186866,
+        "apply_index": 326,
+        "hash": "0cdb226ae1a93041a5f9c4f56d123156b428d11b062685d5100f48d991558767"
+      },
+      "close_time": 1798225774,
+      "function": "t",
+      "source": "GCQWHKTTQ2YBLNHV4NQ7TLIEYSL3BBVPBTLDVU4CDFZAPGQYUYJFPLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [
+        {
+          "address": "CA6GAFOJCW4MGQQBUCQUSA3CLIH25G4SNKB2JHYKZCVWZTNW5VXMSC4O",
+          "asset": "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA",
+          "original": "-2203068661891",
+          "new": "-2203068661891"
+        },
+        {
+          "address": "CA6GAFOJCW4MGQQBUCQUSA3CLIH25G4SNKB2JHYKZCVWZTNW5VXMSC4O",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "427376867",
+          "new": "427376867"
+        },
+        {
+          "address": "CAB6MICC2WKRT372U3FRPKGGVB5R3FDJSMWSLPF2UJNJPYMBZ76RQVYE",
+          "asset": "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA",
+          "original": "2203517279692",
+          "new": "2203517279692"
+        },
+        {
+          "address": "CAB6MICC2WKRT372U3FRPKGGVB5R3FDJSMWSLPF2UJNJPYMBZ76RQVYE",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "-62199750367",
+          "new": "-62199750367"
+        },
+        {
+          "address": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "118172",
+          "new": "118172"
+        },
+        {
+          "address": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "-820",
+          "new": "-820"
+        },
+        {
+          "address": "CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQCVQO4GNBDTVE6XZQQMW4UMIHE",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "62196043270",
+          "new": "62196043270"
+        },
+        {
+          "address": "CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQCVQO4GNBDTVE6XZQQMW4UMIHE",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "-431200297",
+          "new": "-431200297"
+        },
+        {
+          "address": "CB3CBFWCLES4VUFXDYKH3KW6SO2XJEH3SJSPX36FHLV4I544M2CI4L63",
+          "asset": "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA",
+          "original": "-281351941",
+          "new": "-281351941"
+        },
+        {
+          "address": "CB3CBFWCLES4VUFXDYKH3KW6SO2XJEH3SJSPX36FHLV4I544M2CI4L63",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "53770",
+          "new": "53770"
+        },
+        {
+          "address": "CC5E5HX5K5ERF6KIKGXCT3UPNBKI63YHHQRBB4C4CKEUWL4FA22VOJ7L",
+          "asset": "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA",
+          "original": "-167265860",
+          "new": "-167265860"
+        },
+        {
+          "address": "CC5E5HX5K5ERF6KIKGXCT3UPNBKI63YHHQRBB4C4CKEUWL4FA22VOJ7L",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "31931",
+          "new": "31931"
+        },
+        {
+          "address": "CCNDNFA7LEVUJRYWTSWVAA2ESZAKFO6MYOPI6E5AZT3V2UBP2MNV7QFZ",
+          "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+          "original": "3588925",
+          "new": "3588925"
+        },
+        {
+          "address": "CCNDNFA7LEVUJRYWTSWVAA2ESZAKFO6MYOPI6E5AZT3V2UBP2MNV7QFZ",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "-24968",
+          "new": "-24968"
+        },
+        {
+          "address": "GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK",
+          "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "original": "3763517",
+          "new": "3763517"
+        }
+      ],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [],
+      "original": {
+        "succeeded": true,
+        "return_value": "AAAACgAAAAAAAAAAAAAAABmz/OU=",
+        "failure": null,
+        "events": 30,
+        "writes": 29,
+        "instructions": 25437423,
+        "memory": 5946363
+      },
+      "new": {
+        "succeeded": true,
+        "return_value": "AAAACgAAAAAAAAAAAAAAABmz/OU=",
+        "failure": null,
+        "events": 30,
+        "writes": 29,
+        "instructions": 25423777,
+        "memory": 5946112
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66186866,
+        "apply_index": 328,
+        "hash": "2ffe9630d544b5e8b1fa68072a3ba6d544b5f418542c5f77b57c02f7b0171c9e"
+      },
+      "close_time": 1798225774,
+      "function": "t",
+      "source": "GA73ZHFINTLEEO4Q7I2WRZV2QK6URX6HZHVIWXOKC3G32NZCV3G5PLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [],
+      "original": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1623756,
+        "memory": 1305624
+      },
+      "new": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1623756,
+        "memory": 1305624
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66186866,
+        "apply_index": 329,
+        "hash": "656d6fdae5c00250e91341de6a237dd7e6d93e6151ed2b3bceeb093755183cab"
+      },
+      "close_time": 1798225774,
+      "function": "t",
+      "source": "GAXYF4ZJN7XSCC434CE76DBLTW75ZZPSAA2GCIY2P7AWH37MWF5GPLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [],
+      "original": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1623756,
+        "memory": 1305624
+      },
+      "new": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1623756,
+        "memory": 1305624
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66186866,
+        "apply_index": 333,
+        "hash": "f466c844ca57056d584a04a81a29f03f2280aa6b8a16d8b8c8b7b14eda654b58"
+      },
+      "close_time": 1798225774,
+      "function": "t",
+      "source": "GBZXQ6IN4IXGVT3E7DBBGAKNXXB3G2LYS7I4U4ND2WDT7EGENLATPLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [],
+      "original": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1623756,
+        "memory": 1305624
+      },
+      "new": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1623756,
+        "memory": 1305624
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66186866,
+        "apply_index": 337,
+        "hash": "f381313f83d11b77b722bad6d23101e4985b9a6da65fcfb842e3a909c073cd99"
+      },
+      "close_time": 1798225774,
+      "function": "t",
+      "source": "GAJ6I752XBYVRGHSNCIUGPEDVD5B4ALQ5ULNUQFU6N3AWMFS4LSOPLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [],
+      "original": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1623756,
+        "memory": 1305624
+      },
+      "new": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1623756,
+        "memory": 1305624
+      }
+    },
+    {
+      "tx": {
+        "ledger": 66186866,
+        "apply_index": 339,
+        "hash": "d8c2e6b3e6f9a8d3ab14128e2628d7b040f22369d996f7772c62eb5a13d81a41"
+      },
+      "close_time": 1798225774,
+      "function": "t",
+      "source": "GCRMWICVC5URSU3NCWOBRB45DWV4XY4MIJDDP7GXHVFU5MG2SISPPLAX",
+      "verdict": {
+        "kind": "matched"
+      },
+      "magnitude": null,
+      "accounts": [],
+      "accounts_from_events": false,
+      "over_declared_budget": false,
+      "uses_randomness": false,
+      "assumptions": [],
+      "original": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1623756,
+        "memory": 1305624
+      },
+      "new": {
+        "succeeded": false,
+        "return_value": null,
+        "failure": {
+          "kind": "auth",
+          "message": "nonce already exists for address: GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK"
+        },
+        "events": 0,
+        "writes": 0,
+        "instructions": 1623756,
+        "memory": 1305624
+      }
+    }
+  ]
+}
