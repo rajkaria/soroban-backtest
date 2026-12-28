@@ -48,7 +48,6 @@ debug = "line-tables-only"
 
 [profile.dev.package]
 wasmi_core = { opt-level = 2 }
-soroban-wasmparser = { opt-level = 2 }
 "soroban-env-host@27.0.1" = { opt-level = 2 }
 "soroban-env-host@30.0.1" = { opt-level = 2 }
 "stellar-xdr@27.0.0" = { opt-level = 1 }

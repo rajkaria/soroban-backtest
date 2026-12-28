@@ -101,8 +101,21 @@ pub enum Origin {
     Nearby { ledger: u32 },
     /// Absent today and assumed absent then. The original run tests this.
     AssumedAbsent,
+    /// Archived and restored later, in this ledger. Restoring keeps the value but
+    /// loses its date, so it is assumed to be the old one. The original run tests this.
+    AssumedUnchanged { ledger: u32 },
     /// Produced by uploading the code under test.
     NewCode,
+}
+
+impl Origin {
+    /// The value was not observed, only inferred.
+    pub fn is_assumption(self) -> bool {
+        matches!(
+            self,
+            Origin::AssumedAbsent | Origin::AssumedUnchanged { .. }
+        )
+    }
 }
 
 /// What the network recorded for the call.

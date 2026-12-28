@@ -63,6 +63,6 @@ pub trait StateRebuild {
     async fn capture(&self, target: &str, tx: &TxRef) -> Result<Capture, UnknownReason>;
     /// Adds the values of `missing` keys at the capture's position.
     async fn fill(&self, capture: &mut Capture, missing: &[Xdr]) -> Result<(), UnknownReason>;
-    /// Searches harder for keys that were only assumed absent. Returns whether any existed.
+    /// Searches harder for values that were only assumed. Returns whether any was wrong.
     async fn recheck(&self, capture: &mut Capture) -> Result<bool, UnknownReason>;
 }

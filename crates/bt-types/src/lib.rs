@@ -4,12 +4,14 @@
 //! `stellar-xdr` majors. In JSON, XDR is base64, hashes are hex and token
 //! amounts are decimal strings.
 
+mod bundle;
 mod capture;
 mod errors;
 mod outcome;
 mod report;
 mod source;
 
+pub use bundle::{read_bundle, write_bundle, BundleError};
 pub use capture::*;
 pub use errors::closest_cause;
 pub use outcome::*;

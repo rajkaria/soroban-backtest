@@ -1,5 +1,7 @@
 //! Verdicts and the report file.
 
+use std::collections::BTreeMap;
+
 use serde::{Deserialize, Serialize};
 use serde_with::{base64::Base64, hex::Hex, serde_as, DisplayFromStr};
 
@@ -28,7 +30,7 @@ pub struct TxVerdict {
     /// New code needs more instructions than the transaction declared. A wallet would simulate again.
     pub over_declared_budget: bool,
     pub uses_randomness: bool,
-    /// Ledger keys assumed absent because no value could be found.
+    /// Ledger keys whose old value was inferred, not observed.
     #[serde_as(as = "Vec<Base64>")]
     pub assumptions: Vec<Xdr>,
     pub original: Summary,
@@ -125,6 +127,9 @@ pub struct Coverage {
     pub to_ledger: u32,
     /// Every ledger in the range was read.
     pub complete: bool,
+    /// A fixed list of transactions, not a search.
+    #[serde(default)]
+    pub chosen: bool,
     pub found_by_events: u32,
     /// Found only because another transaction made Backtest read their ledger.
     pub found_in_same_ledgers: u32,
@@ -157,6 +162,13 @@ pub struct AssetTotal {
     pub new_outflow: i128,
 }
 
+/// How to print amounts of an asset, where the token says.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AssetLabel {
+    pub symbol: Option<String>,
+    pub decimals: Option<u32>,
+}
+
 /// The report file. The same inputs always give the same bytes.
 #[serde_as]
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -173,5 +185,7 @@ pub struct Report {
     pub coverage: Coverage,
     pub counts: Counts,
     pub totals: Vec<AssetTotal>,
+    /// Labels for every asset named in `transactions`.
+    pub assets: BTreeMap<String, AssetLabel>,
     pub transactions: Vec<TxVerdict>,
 }
